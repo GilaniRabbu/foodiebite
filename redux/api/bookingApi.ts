@@ -34,6 +34,18 @@ const bookingApi = baseApi.injectEndpoints({
       providesTags: ["Booking"],
     }),
 
+    updateBookingStatus: build.mutation<
+      IBooking,
+      { id: string; status: "PENDING" | "CONFIRMED" | "CANCELLED" }
+    >({
+      query: ({ id, status }) => ({
+        url: `/booking/${id}/status`,
+        method: "PATCH",
+        body: { status },
+      }),
+      invalidatesTags: ["Booking"],
+    }),
+
     getBookingsByUserId: build.query<
       IGenericResponse<IBooking[]>,
       {
@@ -55,4 +67,5 @@ export const {
   useGetPaginatedBookingsQuery,
   useGetAllBookingsQuery,
   useGetBookingsByUserIdQuery,
+  useUpdateBookingStatusMutation,
 } = bookingApi;

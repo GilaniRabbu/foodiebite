@@ -1,7 +1,10 @@
 /* eslint-disable */
 "use client";
 import React, { useState } from "react";
-import { useGetPaginatedBookingsQuery } from "@/redux/api/bookingApi";
+import {
+  useGetPaginatedBookingsQuery,
+  useUpdateBookingStatusMutation,
+} from "@/redux/api/bookingApi";
 import { Clock3, Trash, Calendar } from "lucide-react";
 import Loader from "@/components/shared/Loader";
 import { Card, CardContent } from "@/components/ui/card";
@@ -14,11 +17,23 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
+
+type BookingStatus = "PENDING" | "CONFIRMED" | "CANCELLED";
+
+const statusStyles: Record<BookingStatus, string> = {
+  PENDING: "bg-yellow-100 text-yellow-700 border-yellow-200",
+  CONFIRMED: "bg-green-100 text-green-700 border-green-200",
+  CANCELLED: "bg-red-100 text-red-700 border-red-200",
+};
 
 const BookingTable = () => {
   const [page, setPage] = useState(1);
   const [status, setStatus] = useState("");
+  const [updatingId, setUpdatingId] = useState<string | null>(null);
   const limit = 4;
+
+  const [updateBookingStatus] = useUpdateBookingStatusMutation();
 
   const { data, isLoading, isError } = useGetPaginatedBookingsQuery({
     page,
@@ -29,6 +44,18 @@ const BookingTable = () => {
   const handleStatusChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setPage(1); // reset to page 1 on filter change
     setStatus(e.target.value);
+  };
+
+  const handleStatusUpdate = async (id: string, newStatus: BookingStatus) => {
+    setUpdatingId(id);
+    try {
+      await updateBookingStatus({ id, status: newStatus }).unwrap();
+      toast.success(`Booking marked as ${newStatus.toLowerCase()}`);
+    } catch (error: any) {
+      toast.error(error?.data?.message || "Failed to update booking status");
+    } finally {
+      setUpdatingId(null);
+    }
   };
 
   if (isLoading) return <Loader />;
@@ -95,17 +122,25 @@ const BookingTable = () => {
                       </span>
                     </TableCell>
                     <TableCell>
-                      <span
-                        className={`px-2 py-1 rounded text-xs font-medium ${
-                          booking.status === "PENDING"
-                            ? "bg-yellow-100 text-yellow-700"
-                            : booking.status === "CONFIRMED"
-                            ? "bg-green-100 text-green-700"
-                            : "bg-red-100 text-red-700"
+                      <select
+                        value={booking.status}
+                        onChange={(e) =>
+                          handleStatusUpdate(
+                            booking._id,
+                            e.target.value as BookingStatus
+                          )
+                        }
+                        disabled={updatingId === booking._id}
+                        aria-label="Booking status"
+                        className={`px-2 py-1 rounded text-xs font-medium border cursor-pointer disabled:cursor-wait disabled:opacity-60 ${
+                          statusStyles[booking.status as BookingStatus] ??
+                          "bg-gray-100 text-gray-700 border-gray-200"
                         }`}
                       >
-                        {booking.status}
-                      </span>
+                        <option value="PENDING">PENDING</option>
+                        <option value="CONFIRMED">CONFIRMED</option>
+                        <option value="CANCELLED">CANCELLED</option>
+                      </select>
                     </TableCell>
                     <TableCell>
                       <Button
