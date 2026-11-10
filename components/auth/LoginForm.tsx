@@ -7,6 +7,7 @@ import { useLoginUserMutation } from "@/redux/api/authApi";
 import { setUser } from "@/redux/slice/authSlice";
 import { useDispatch } from "react-redux";
 import { toast } from "sonner";
+import { setAccessToken } from "@/lib/authToken";
 
 export default function LoginForm() {
   // Default credentials for roles
@@ -62,10 +63,10 @@ export default function LoginForm() {
       if (res.success) {
         const loggedInUser = res?.data?.user;
 
-        // Keep the session alive across reloads: the access token is what
-        // redux/api/baseApi.ts sends as the Authorization header.
+        // Held in memory only; on reload components/auth/AuthBootstrap.tsx
+        // restores it from the httpOnly refresh cookie.
         if (res?.data?.accessToken) {
-          localStorage.setItem("accessToken", res.data.accessToken);
+          setAccessToken(res.data.accessToken);
         }
         // Persisted by redux/store.ts so the header knows who is logged in.
         dispatch(setUser({ user: loggedInUser }));

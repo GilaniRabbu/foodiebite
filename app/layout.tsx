@@ -4,6 +4,7 @@ import ReduxProvider from "@/redux/ReduxProvider";
 import Footer from "@/components/shared/Footer";
 import "./globals.css";
 import ClientHeader from "@/components/shared/ClientHeader";
+import AuthBootstrap from "@/components/auth/AuthBootstrap";
 import { Toaster } from "sonner";
 
 const poppins = Poppins({
@@ -25,10 +26,12 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${poppins.className} antialiased`}>
         <ReduxProvider>
-          <ClientHeader />
-          {children}
-          <Toaster />
-          <Footer />
+          <AuthBootstrap>
+            <ClientHeader />
+            {children}
+            <Toaster />
+            <Footer />
+          </AuthBootstrap>
         </ReduxProvider>
       </body>
     </html>
