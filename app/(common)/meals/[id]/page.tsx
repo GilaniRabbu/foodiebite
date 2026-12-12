@@ -11,7 +11,7 @@ const Page: NextPage<MealPageProps> = async ({ params }) => {
   const { id } = await params; // Await the params to resolve the Promise
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen">
       <MealDetails id={id} />
     </main>
   );

@@ -23,19 +23,19 @@ export default function MealDetails({ id }: MealDetailsProps) {
 
   if (isLoading) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-8 animate-pulse space-y-6">
-        <div className="h-[400px] bg-gray-200 rounded-xl" />
-        <div className="h-6 w-3/4 bg-gray-200 rounded" />
-        <div className="h-4 w-1/2 bg-gray-200 rounded" />
-        <div className="h-4 w-full bg-gray-200 rounded" />
-        <div className="h-4 w-5/6 bg-gray-200 rounded" />
+      <div className="mx-auto max-w-7xl animate-pulse space-y-6 px-5 py-10 sm:px-8">
+        <div className="h-[400px] rounded-lg bg-crust" />
+        <div className="h-6 w-3/4 rounded bg-crust" />
+        <div className="h-4 w-1/2 rounded bg-crust" />
+        <div className="h-4 w-full rounded bg-crust" />
+        <div className="h-4 w-5/6 rounded bg-crust" />
       </div>
     );
   }
 
   if (isError || !meal)
     return (
-      <p className="text-center text-red-500 py-10">
+      <p className="py-10 text-center font-display text-xl text-jam-deep">
         Failed to load meal details.
       </p>
     );
@@ -45,12 +45,12 @@ export default function MealDetails({ id }: MealDetailsProps) {
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+    <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-14">
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
         {/* Image Section */}
-        <div className="space-y-4">
+        <div className="space-y-4" data-reveal="left">
           {/* Main Image */}
-          <div className="relative aspect-square rounded-2xl overflow-hidden bg-gray-100">
+          <div className="relative aspect-square overflow-hidden rounded-lg border-[1.5px] border-ink bg-crust-soft p-0 shadow-[8px_8px_0_var(--butter)]">
             <Image
               src={images[selectedImage]}
               alt={meal.name}
@@ -60,15 +60,15 @@ export default function MealDetails({ id }: MealDetailsProps) {
           </div>
 
           {/* Thumbnail Images */}
-          <div className="flex gap-3">
+          <div className="flex gap-3 pt-3">
             {images.map((imgUrl: string, index: number) => (
               <button
                 key={index}
                 onClick={() => setSelectedImage(index)}
-                className={`relative w-20 h-20 rounded-lg overflow-hidden border-2 transition-colors ${
+                className={`relative h-20 w-20 cursor-pointer overflow-hidden rounded-md border-2 transition-colors ${
                   selectedImage === index
-                    ? "border-green-500"
-                    : "border-gray-200"
+                    ? "border-jam"
+                    : "border-crust hover:border-ink"
                 }`}
               >
                 <Image
@@ -83,13 +83,13 @@ export default function MealDetails({ id }: MealDetailsProps) {
         </div>
 
         {/* Details Section */}
-        <div className="space-y-6">
+        <div className="space-y-6" data-reveal="right" data-reveal-delay="150">
           {/* Categories (Tags) */}
           <div className="flex flex-wrap gap-2 mb-3">
             {meal.categories.map((category: string) => (
               <span
                 key={category}
-                className="px-3 py-1 text-xs font-medium bg-green-100 text-green-800 rounded"
+                className="tag tag-neutral !px-3 !py-1"
               >
                 {category}
               </span>
@@ -98,50 +98,50 @@ export default function MealDetails({ id }: MealDetailsProps) {
 
           {/* Meal Title */}
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">{meal.name}</h1>
+            <h1 className="text-4xl leading-tight text-ink lg:text-5xl">{meal.name}</h1>
           </div>
 
           {/* Meal Description */}
-          <p className="text-gray-600 text-lg">{meal.description}</p>
+          <p className="text-lg leading-relaxed text-ink-soft">{meal.description}</p>
 
           {/* Price Info */}
           <div className="flex items-center gap-4">
-            <span className="text-3xl font-bold text-gray-900">
+            <span className="font-display text-4xl text-jam">
               ${meal.price.toFixed(2)}
             </span>
           </div>
 
           {/* Basic Info */}
-          <div className="flex gap-6 py-4 border-y border-gray-200">
+          <div className="flex gap-6 border-y border-dotted border-ink/30 py-4">
             <div className="flex items-center gap-2">
-              <Clock className="w-5 h-5 text-gray-500" />
-              <span className="text-gray-700">15-20 min</span>
+              <Clock className="h-5 w-5 text-jam" />
+              <span className="font-medium text-ink">15-20 min</span>
             </div>
             <div className="flex items-center gap-2">
-              <Users className="w-5 h-5 text-gray-500" />
-              <span className="text-gray-700">2-4 servings</span>
+              <Users className="h-5 w-5 text-jam" />
+              <span className="font-medium text-ink">2-4 servings</span>
             </div>
           </div>
 
           {/* Availability Badge */}
           <div>
             {meal.isAvailable ? (
-              <span className="inline-flex items-center px-3 py-1 text-sm bg-green-100 text-green-800 rounded">
-                <Check className="w-4 h-4 mr-1" /> Available
+              <span className="tag tag-confirmed !px-3 !py-1">
+                <Check className="mr-1 h-4 w-4" /> Available
               </span>
             ) : (
-              <span className="inline-flex items-center px-3 py-1 text-sm bg-red-100 text-red-800 rounded-full">
-                <X className="w-4 h-4 mr-1" /> Not available
+              <span className="tag tag-cancelled !px-3 !py-1">
+                <X className="mr-1 h-4 w-4" /> Not available
               </span>
             )}
           </div>
 
           {/* Description Expanded */}
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+            <h2 className="mb-4 text-2xl text-ink">
               Keywords / Details
             </h2>
-            <ul className="list-disc list-inside text-gray-700 leading-relaxed space-y-1">
+            <ul className="list-inside list-disc space-y-1.5 leading-relaxed text-ink marker:text-jam">
               <li>Fresh Ingredients</li>
               <li>Popular Choice</li>
               <li>Balanced Meal</li>

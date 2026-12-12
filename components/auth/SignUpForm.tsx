@@ -63,9 +63,9 @@ export default function SignUpForm() {
   };
 
   return (
-    <section className="min-h-screen flex items-center justify-center bg-gray-100 px-4 py-10">
-      <div className="w-full max-w-xl bg-white p-8 rounded-sm">
-        <h2 className="text-3xl font-bold text-center text-gray-800 mb-6">
+    <section className="flex items-center justify-center px-4 py-12">
+      <div data-reveal="zoom" className="w-full max-w-xl rounded-lg border-[1.5px] border-ink bg-paper p-8 shadow-[8px_8px_0_var(--butter)] sm:p-10">
+        <h2 className="mb-8 text-center text-4xl text-ink">
           Sign Up
         </h2>
 
@@ -73,7 +73,7 @@ export default function SignUpForm() {
           <div>
             <label
               htmlFor="firstName"
-              className="block text-sm font-medium text-gray-700 mb-1"
+              className="field-label"
             >
               First Name
             </label>
@@ -84,7 +84,7 @@ export default function SignUpForm() {
               value={formData.firstName}
               onChange={handleInputChange}
               placeholder="Enter your first name"
-              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none"
+              className="field"
               required
             />
           </div>
@@ -92,7 +92,7 @@ export default function SignUpForm() {
           <div>
             <label
               htmlFor="lastName"
-              className="block text-sm font-medium text-gray-700 mb-1"
+              className="field-label"
             >
               Last Name
             </label>
@@ -103,7 +103,7 @@ export default function SignUpForm() {
               value={formData.lastName}
               onChange={handleInputChange}
               placeholder="Enter your last name"
-              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none"
+              className="field"
               required
             />
           </div>
@@ -111,7 +111,7 @@ export default function SignUpForm() {
           <div>
             <label
               htmlFor="phone"
-              className="block text-sm font-medium text-gray-700 mb-1"
+              className="field-label"
             >
               Phone
             </label>
@@ -122,7 +122,7 @@ export default function SignUpForm() {
               value={formData.phone}
               onChange={handleInputChange}
               placeholder="Enter your phone number"
-              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none"
+              className="field"
               required
             />
           </div>
@@ -130,7 +130,7 @@ export default function SignUpForm() {
           <div>
             <label
               htmlFor="email"
-              className="block text-sm font-medium text-gray-700 mb-1"
+              className="field-label"
             >
               Email
             </label>
@@ -141,7 +141,7 @@ export default function SignUpForm() {
               value={formData.email}
               onChange={handleInputChange}
               placeholder="Enter your email address"
-              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none"
+              className="field"
               required
             />
           </div>
@@ -149,7 +149,7 @@ export default function SignUpForm() {
           <div>
             <label
               htmlFor="password"
-              className="block text-sm font-medium text-gray-700 mb-1"
+              className="field-label"
             >
               Password
             </label>
@@ -160,7 +160,7 @@ export default function SignUpForm() {
               value={formData.password}
               onChange={handleInputChange}
               placeholder="Create a password"
-              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none"
+              className="field"
               required
             />
           </div>
@@ -168,7 +168,7 @@ export default function SignUpForm() {
           <div>
             <label
               htmlFor="confirmPassword"
-              className="block text-sm font-medium text-gray-700 mb-1"
+              className="field-label"
             >
               Confirm Password
             </label>
@@ -179,7 +179,7 @@ export default function SignUpForm() {
               value={formData.confirmPassword}
               onChange={handleInputChange}
               placeholder="Confirm your password"
-              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none"
+              className="field"
               required
             />
           </div>
@@ -187,7 +187,7 @@ export default function SignUpForm() {
           <button
             onClick={handleSubmit}
             disabled={isLoading}
-            className={`w-full cursor-pointer bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 rounded-lg transition-colors ${
+            className={`btn btn-primary btn-block btn-lg ${
               isLoading ? "opacity-50 cursor-not-allowed" : ""
             }`}
           >
@@ -196,11 +196,11 @@ export default function SignUpForm() {
         </form>
 
         {/* New part: Login link */}
-        <p className="mt-6 text-center text-gray-600">
+        <p className="mt-7 text-center text-ink-soft">
           Already have an account?{" "}
           <Link
             href="/login"
-            className="text-orange-600 font-semibold hover:underline"
+            className="font-semibold text-jam underline-offset-4 hover:underline"
           >
             Login
           </Link>

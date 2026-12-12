@@ -82,9 +82,9 @@ export default function LoginForm() {
   };
 
   return (
-    <section className="px-4 py-8 md:py-0 md:min-h-screen md:flex md:items-center md:justify-center bg-gray-100">
-      <div className="w-full max-w-xl mx-auto bg-white p-8 rounded-sm">
-        <h2 className="text-3xl font-bold text-center text-gray-800 mb-6">
+    <section className="px-4 py-12 md:flex md:min-h-[calc(100vh-4rem)] md:items-center md:justify-center md:py-0">
+      <div data-reveal="zoom" className="relative mx-auto w-full max-w-xl rounded-lg border-[1.5px] border-ink bg-paper p-8 shadow-[8px_8px_0_var(--butter)] sm:p-10">
+        <h2 className="mb-8 text-center text-4xl text-ink">
           Login
         </h2>
 
@@ -92,7 +92,7 @@ export default function LoginForm() {
           <div>
             <label
               htmlFor="email"
-              className="block text-sm font-medium text-gray-700 mb-1"
+              className="field-label"
             >
               Email
             </label>
@@ -103,7 +103,7 @@ export default function LoginForm() {
               value={formData.email}
               onChange={handleInputChange}
               placeholder="Enter your email address"
-              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none"
+              className="field"
               required
             />
           </div>
@@ -111,7 +111,7 @@ export default function LoginForm() {
           <div>
             <label
               htmlFor="password"
-              className="block text-sm font-medium text-gray-700 mb-1"
+              className="field-label"
             >
               Password
             </label>
@@ -122,42 +122,42 @@ export default function LoginForm() {
               value={formData.password}
               onChange={handleInputChange}
               placeholder="Enter your password"
-              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none"
+              className="field"
               required
             />
             <p
               onClick={() => router.push("/forgot-password")}
-              className="mt-2 text-sm cursor-pointer text-orange-600 hover:underline"
+              className="mt-2 cursor-pointer text-sm font-semibold text-jam underline-offset-4 hover:underline"
             >
               Forgot password?
             </p>
           </div>
 
           <fieldset>
-            <legend className="block text-sm font-medium text-gray-700 mb-1">
+            <legend className="field-label">
               Role
             </legend>
             <div className="flex items-center gap-6">
-              <label className="inline-flex items-center gap-2 cursor-pointer">
+              <label className="inline-flex cursor-pointer items-center gap-2 font-medium text-ink">
                 <input
                   type="radio"
                   name="role"
                   value="user"
                   checked={formData.role === "user"}
                   onChange={handleInputChange}
-                  className="w-4 h-4 text-red-600 border-gray-300 focus:ring-red-500"
+                  className="radio"
                 />
                 User
               </label>
 
-              <label className="inline-flex items-center gap-2 cursor-pointer">
+              <label className="inline-flex cursor-pointer items-center gap-2 font-medium text-ink">
                 <input
                   type="radio"
                   name="role"
                   value="admin"
                   checked={formData.role === "admin"}
                   onChange={handleInputChange}
-                  className="w-4 h-4 text-red-600 border-gray-300 focus:ring-red-500"
+                  className="radio"
                 />
                 Admin
               </label>
@@ -166,7 +166,7 @@ export default function LoginForm() {
 
           <button
             onClick={handleSubmit}
-            className={`w-full cursor-pointer bg-orange-600 hover:bg-orange-700 text-white py-2.5 rounded-lg transition-colors ${
+            className={`btn btn-primary btn-block btn-lg ${
               isLoading ? "opacity-50 cursor-not-allowed" : ""
             }`}
           >
@@ -174,11 +174,11 @@ export default function LoginForm() {
           </button>
         </form>
 
-        <p className="mt-6 text-center text-gray-600">
+        <p className="mt-7 text-center text-ink-soft">
           Don&apos;t have an account?{" "}
           <Link
             href="/signup"
-            className="text-orange-600 font-semibold hover:underline"
+            className="font-semibold text-jam underline-offset-4 hover:underline"
           >
             Sign Up
           </Link>

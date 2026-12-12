@@ -8,17 +8,17 @@ interface ServiceFeatureProps {
 }
 
 const ServiceFeature = ({ icon, title, description }: ServiceFeatureProps) => (
-  <div className="text-center space-y-4">
+  <div className="paper-flat cutout h-full space-y-4 border-t-4 border-t-jam p-8 text-center">
     {/* Icon Container */}
-    <div className="w-20 h-20 mx-auto rounded-full flex items-center justify-center border-2 border-red-100 bg-red-50">
+    <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-md border border-crust bg-butter/35">
       <div>{icon}</div>
     </div>
     {/* Title */}
-    <h3 className="text-xl font-bold uppercase tracking-wide text-gray-900">
+    <h3 className="text-2xl uppercase tracking-wide text-ink">
       {title}
     </h3>
     {/* Description */}
-    <p className="max-w-xs mx-auto leading-relaxed text-gray-600">
+    <p className="mx-auto max-w-xs leading-relaxed text-ink-soft">
       {description}
     </p>
   </div>
@@ -27,19 +27,19 @@ const ServiceFeature = ({ icon, title, description }: ServiceFeatureProps) => (
 export default function HowItWorks() {
   const services = [
     {
-      icon: <Award className="w-10 h-10 text-red-500" />,
+      icon: <Award className="w-10 h-10 text-jam" />,
       title: "Premium Quality",
       description:
         "We live perfect dining experience where Experience quick and efficient",
     },
     {
-      icon: <Truck className="w-10 h-10 text-red-500" />,
+      icon: <Truck className="w-10 h-10 text-jam" />,
       title: "Quickly Delivery",
       description:
         "We live perfect dining experience where Experience quick and efficient",
     },
     {
-      icon: <Headphones className="w-10 h-10 text-red-500" />,
+      icon: <Headphones className="w-10 h-10 text-jam" />,
       title: "24/7 Support",
       description:
         "We live perfect dining experience where Experience quick and efficient",
@@ -47,15 +47,15 @@ export default function HowItWorks() {
   ];
 
   return (
-    <section className="bg-white py-20">
+    <section className="py-20 lg:py-24">
       <ContainerWrapper>
         {/* Header Section */}
-        <div className="text-center mb-16 space-y-4">
-          <h2 className="text-4xl lg:text-5xl font-bold text-gray-900">
+        <div className="text-center mb-16 space-y-4" data-reveal="up">
+          <h2 className="text-4xl text-ink lg:text-5xl">
             How We Deliver{" "}
-            <span className="text-yellow-500">Exceptional Service</span>
+            <span className="marker" data-reveal="marker" data-reveal-delay="700">Exceptional Service</span>
           </h2>
-          <p className="text-lg max-w-3xl mx-auto leading-relaxed text-gray-600">
+          <p className="mx-auto max-w-3xl text-lg leading-relaxed text-ink-soft">
             We are committed to delivering exceptional service through a
             combination of dedication, expertise, and a customer-centric
             approach.
@@ -63,9 +63,14 @@ export default function HowItWorks() {
         </div>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           {services.map((service, index) => (
-            <div key={index} className="relative">
+            <div
+              key={index}
+              className="relative h-full"
+              data-reveal="up"
+              data-reveal-delay={index * 130}
+            >
               <ServiceFeature
                 icon={service.icon}
                 title={service.title}
@@ -76,8 +81,8 @@ export default function HowItWorks() {
         </div>
 
         {/* Additional Content */}
-        <div className="mt-16 text-center">
-          <p className="inline-block px-6 py-3 rounded-full font-medium text-red-600 bg-red-50">
+        <div className="mt-16 text-center" data-reveal="zoom">
+          <p className="inline-block rounded-md border-[1.5px] border-ink bg-butter px-6 py-3 font-semibold text-ink shadow-[4px_4px_0_var(--ink)]">
             Trusted by 10,000+ customers worldwide
           </p>
         </div>

@@ -94,13 +94,13 @@ const Booking: React.FC = () => {
   };
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-4xl">
-      <h2 className="text-2xl font-bold mb-6 text-green-800">
+    <div className="container mx-auto max-w-4xl px-5 py-12 sm:px-8">
+      <h2 className="mb-8 text-4xl text-ink" data-reveal="up">
         Your Booking Details
       </h2>
 
       {selectedMeals.length === 0 ? (
-        <p className="text-gray-600">No meals selected.</p>
+        <p className="text-ink-soft">No meals selected.</p>
       ) : (
         <>
           {Object.entries(groupedSelectedMeals).map(([type, meals]) => {
@@ -111,28 +111,31 @@ const Booking: React.FC = () => {
 
             return (
               <div key={type} className="mb-8">
-                <h3 className="text-xl font-semibold text-green-700 mb-4">
+                <h3 className="mb-4 flex items-center gap-4 text-2xl uppercase tracking-[0.12em] text-ink after:h-[5px] after:flex-1 after:border-y after:border-ink/40 after:content-['']">
                   {type}
                 </h3>
                 <ul className="space-y-4">
-                  {meals.map((meal) => (
+                  {meals.map((meal, mi) => (
                     <li
                       key={meal._id}
-                      className="p-4 border rounded-md shadow-sm bg-white relative flex items-center justify-between"
+                      className="paper-flat relative flex items-center justify-between gap-2 p-4"
+                    data-reveal="up"
+                    data-reveal-delay={mi * 80}
+
                     >
                       <div className="flex-1 pr-4">
-                        <h4 className="text-lg font-semibold">{meal.name}</h4>
-                        <p className="text-sm text-gray-600">
+                        <h4 className="font-display text-lg text-ink">{meal.name}</h4>
+                        <p className="text-sm text-ink-soft">
                           {meal.description}
                         </p>
                       </div>
 
-                      <div className="md:w-24 text-green-800 font-bold text-right">
+                      <div className="text-right font-display text-xl text-jam md:w-24">
                         ${meal.price}
                       </div>
 
                       <button
-                        className="ml-2 md:ml-4 px-3 py-1 text-sm cursor-pointer text-white bg-red-600 rounded hover:bg-red-700 transition"
+                        className="btn btn-danger btn-sm ml-2 md:ml-4"
                         onClick={() => handleRemoveMeal(meal._id)}
                       >
                         Remove
@@ -141,7 +144,7 @@ const Booking: React.FC = () => {
                   ))}
                 </ul>
 
-                <div className="mt-4 text-right text-green-900 font-semibold">
+                <div className="mt-4 text-right font-semibold text-ink-soft">
                   Subtotal for {type}: ${subtotal.toFixed(2)}
                 </div>
               </div>
@@ -149,21 +152,22 @@ const Booking: React.FC = () => {
           })}
 
           {/* Grand Total */}
-          <div className="text-right text-xl font-bold text-green-900 mt-6 mb-10">
+          <div className="mt-8 mb-10 border-t-2 border-dotted border-ink/40 pt-5 text-right font-display text-3xl text-ink">
             Grand Total: ${grandTotal.toFixed(2)}
           </div>
 
           {/* Booking Form */}
           <form
             onSubmit={handleBookingSubmit}
-            className="bg-white p-8 rounded-lg space-y-6 mt-10 border border-gray-100"
+            className="paper mt-10 space-y-6 p-6 sm:p-8"
+          data-reveal="up"
           >
             {/* Form Heading */}
-            <div className="border-l-4 border-orange-500 pl-4">
-              <h3 className="font-semibold text-xl text-gray-800">
+            <div className="border-l-4 border-jam pl-4">
+              <h3 className="text-2xl text-ink">
                 Reservation Details
               </h3>
-              <p className="text-gray-500 text-sm mt-1">
+              <p className="mt-1 text-sm text-ink-soft">
                 Please fill in your information to book a table
               </p>
             </div>
@@ -215,7 +219,7 @@ const Booking: React.FC = () => {
                   <div key={input.name} className="space-y-2">
                     <label
                       htmlFor={input.name}
-                      className="block text-sm font-medium text-gray-700"
+                      className="field-label"
                     >
                       {input.label}
                     </label>
@@ -224,7 +228,7 @@ const Booking: React.FC = () => {
                       name={input.name}
                       value={formData[input.name as keyof FormData]}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2.5 rounded-md border border-gray-300 shadow-sm focus:ring-2 focus:ring-orange-500/30 focus:border-orange-500 focus:outline-none text-gray-900 bg-white"
+                      className="field"
                       required
                     >
                       <option value="">Select guests</option>
@@ -239,7 +243,7 @@ const Booking: React.FC = () => {
                   <div key={input.name} className="space-y-2">
                     <label
                       htmlFor={input.name}
-                      className="block text-sm font-medium text-gray-700"
+                      className="field-label"
                     >
                       {input.label}
                     </label>
@@ -250,7 +254,7 @@ const Booking: React.FC = () => {
                       placeholder={input.placeholder}
                       value={formData[input.name as keyof FormData]}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2.5 rounded-md border border-gray-300 shadow-sm focus:ring-2 focus:ring-orange-500/30 focus:border-orange-500 focus:outline-none text-gray-900"
+                      className="field"
                       required
                     />
                   </div>
@@ -262,7 +266,7 @@ const Booking: React.FC = () => {
             <div className="pt-4">
               <button
                 type="submit"
-                className={`w-full cursor-pointer bg-orange-600 hover:bg-orange-700 text-white py-2.5 rounded-lg transition-colors ${
+                className={`btn btn-primary btn-block btn-lg ${
                   isLoading ? "opacity-50 cursor-not-allowed" : ""
                 }`}
               >
@@ -270,7 +274,7 @@ const Booking: React.FC = () => {
               </button>
             </div>
 
-            <p className="text-xs text-gray-500 text-center mt-4">
+            <p className="mt-4 text-center text-xs text-ink-soft">
               By booking a table, you agree to our reservation policy and
               cancellation terms.
             </p>

@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
   Calendar,
@@ -15,7 +16,7 @@ import Logo from "@/components/shared/Logo";
 import useLogout from "@/hooks/useLogout";
 
 export default function UserSidebar() {
-  const [activeSection, setActiveSection] = useState("dashboard");
+  const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const menuItems = [
@@ -51,7 +52,8 @@ export default function UserSidebar() {
       <div className="lg:hidden fixed top-4 left-4 z-50">
         <button
           onClick={toggleMobileMenu}
-          className="p-2 bg-white rounded-lg border border-gray-200"
+          aria-label="Toggle menu"
+          className="rounded-md border-[1.5px] border-ink bg-paper p-2 text-ink"
         >
           {isMobileMenuOpen ? (
             <X className="w-6 h-6" />
@@ -64,14 +66,14 @@ export default function UserSidebar() {
       {/* Mobile Overlay */}
       {isMobileMenuOpen && (
         <div
-          className="lg:hidden fixed inset-0 bg-black/20 z-40"
+          className="lg:hidden fixed inset-0 bg-ink/50 z-40"
           onClick={toggleMobileMenu}
         />
       )}
 
       {/* Sidebar */}
       <div
-        className={`fixed lg:sticky lg:top-0 inset-y-0 min-h-screen left-0 z-50 w-48 bg-white border-r border-gray-200 transform transition-transform duration-300 ease-in-out ${
+        className={`fixed lg:sticky lg:top-0 inset-y-0 min-h-screen left-0 z-50 w-48 bg-ink text-flour transform transition-transform duration-300 ease-in-out ${
           isMobileMenuOpen
             ? "translate-x-0"
             : "-translate-x-full lg:translate-x-0"
@@ -79,43 +81,42 @@ export default function UserSidebar() {
       >
         <div className="flex flex-col min-h-screen justify-between">
           {/* Header */}
-          <div className="px-6 py-4 border-gray-200">
-            <Logo />
+          <div className="px-5 py-5">
+            <Logo tone="dark" compact />
           </div>
 
           {/* Navigation */}
-          <nav className="flex-1 h-full p-4">
-            <ul className="space-y-2">
+          <nav className="h-full flex-1 px-3 py-4">
+            <ul className="space-y-1.5">
               {menuItems.map((item) => {
                 const Icon = item.icon;
-                const isActive = activeSection === item.id;
+                const isActive = Boolean(pathname?.startsWith(item.href));
 
                 return (
                   <li key={item.id}>
                     <Link
                       href={item.href}
                       onClick={() => {
-                        setActiveSection(item.id);
                         setIsMobileMenuOpen(false);
                       }}
-                      className={`w-full flex items-center gap-3 px-4 py-2 rounded-lg text-left transition-colors duration-200 ${
+                      className={`flex w-full items-center gap-3 rounded-md border-l-4 px-3 py-2.5 text-left transition-colors duration-150 ${
                         isActive
-                          ? "bg-red-50 text-red-600 border border-red-200"
-                          : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                          ? "border-butter bg-sidebar-accent text-butter"
+                          : "border-transparent text-flour/80 hover:bg-sidebar-accent hover:text-flour"
                       }`}
                     >
-                      <Icon size={14} />
-                      <span className="font-medium text-sm">{item.label}</span>
+                      <Icon size={16} />
+                      <span className="text-[0.8125rem] font-semibold">{item.label}</span>
                     </Link>
                   </li>
                 );
               })}
               <button
                 onClick={handleLogout}
-                className="w-full flex items-center gap-3 px-4 py-2 text-gray-600 hover:bg-red-50 hover:text-red-600 rounded-lg transition-colors duration-200"
+                className="mt-1.5 flex w-full cursor-pointer items-center gap-3 rounded-md border-l-4 border-transparent px-3 py-2.5 text-flour/80 transition-colors duration-150 hover:bg-sidebar-accent hover:text-butter"
               >
-                <LogOut size={14} />
-                <span className="font-medium text-sm">Logout</span>
+                <LogOut size={16} />
+                <span className="text-[0.8125rem] font-semibold">Logout</span>
               </button>
             </ul>
           </nav>

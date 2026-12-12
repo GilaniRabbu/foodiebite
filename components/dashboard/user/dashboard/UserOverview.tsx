@@ -68,29 +68,29 @@ export default function UserOverview() {
   return (
     <div className="space-y-4">
       {/* Logged in user identity */}
-      <Card className="rounded-sm shadow-none">
+      <Card className="gap-0 py-0" data-reveal="up">
         <CardContent className="flex flex-col gap-4 p-6 md:flex-row md:items-center">
-          <div className="w-14 h-14 shrink-0 bg-red-50 rounded-full flex items-center justify-center">
-            <span className="text-lg font-semibold text-red-600">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-[1.5px] border-ink bg-butter">
+            <span className="font-display text-xl text-ink">
               {initials}
             </span>
           </div>
           <div className="flex-1">
-            <p className="text-lg font-semibold text-gray-900">{fullName}</p>
-            <p className="text-xs text-muted-foreground capitalize">
+            <p className="font-display text-2xl text-ink">{fullName}</p>
+            <p className="th-small mt-1 capitalize !tracking-wider">
               {user?.role ? `${user.role.toLowerCase()} account` : "account"}
             </p>
           </div>
-          <div className="flex flex-col gap-2 text-sm text-gray-600 md:items-end">
+          <div className="flex flex-col gap-2 text-sm text-ink-soft md:items-end">
             {user?.email && (
               <span className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-muted-foreground" />
+                <Mail className="h-4 w-4 text-jam" />
                 {user.email}
               </span>
             )}
             {user?.phone && (
               <span className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-muted-foreground" />
+                <Phone className="h-4 w-4 text-jam" />
                 {user.phone}
               </span>
             )}
@@ -99,21 +99,23 @@ export default function UserOverview() {
       </Card>
 
       <div className="grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
-        {metrics.map((metric) => {
+        {metrics.map((metric, mi) => {
           const Icon = metric.icon;
           return (
             <Card
               key={metric.title}
-              className="relative overflow-hidden rounded-sm shadow-none"
+              className="relative gap-3 overflow-hidden border-t-4 border-t-butter py-5"
+              data-reveal="up"
+              data-reveal-delay={mi * 90}
             >
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium text-muted-foreground">
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-0">
+                <CardTitle className="!font-sans !text-[0.6875rem] !leading-none font-bold uppercase tracking-[0.1em] text-ink-soft">
                   {metric.title}
                 </CardTitle>
-                <Icon className="h-4 w-4 text-muted-foreground" />
+                <Icon className="h-4 w-4 text-jam" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">{metric.value}</div>
+                <div className="font-display text-4xl leading-none text-ink">{metric.value}</div>
               </CardContent>
             </Card>
           );
@@ -121,7 +123,7 @@ export default function UserOverview() {
       </div>
 
       {isError ? (
-        <div className="rounded-sm border border-red-200 bg-red-50 p-4 text-sm text-red-600">
+        <div className="rounded-md border border-[#e9b4bc] bg-[#f6d9dd] p-4 text-sm font-medium text-jam-deep">
           Failed to load your bookings.
         </div>
       ) : (

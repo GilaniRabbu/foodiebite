@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import "@fontsource/young-serif/index.css";
+import "@fontsource-variable/figtree/index.css";
+import "@fontsource-variable/caveat/index.css";
 import ReduxProvider from "@/redux/ReduxProvider";
 import Footer from "@/components/shared/Footer";
 import "./globals.css";
 import ClientHeader from "@/components/shared/ClientHeader";
 import AuthBootstrap from "@/components/auth/AuthBootstrap";
+import ScrollReveal from "@/components/common/ScrollReveal";
 import { Toaster } from "sonner";
-
-const poppins = Poppins({
-  weight: ["500"],
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "FoodieBite",
@@ -24,12 +22,25 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${poppins.className} antialiased`}>
+      <body className="antialiased">
+        <ScrollReveal />
         <ReduxProvider>
           <AuthBootstrap>
-            <ClientHeader />
-            {children}
-            <Toaster />
+            {/* clip sideways reveal motion here: it never widens the page */}
+            <div className="overflow-x-clip">
+              <ClientHeader />
+              {children}
+            </div>
+            <Toaster
+              toastOptions={{
+                classNames: {
+                  toast:
+                    "!bg-paper !text-ink !border !border-crust !rounded-md !shadow-paper !font-sans",
+                  success: "!border-l-4 !border-l-pantry",
+                  error: "!border-l-4 !border-l-jam",
+                },
+              }}
+            />
             <Footer />
           </AuthBootstrap>
         </ReduxProvider>

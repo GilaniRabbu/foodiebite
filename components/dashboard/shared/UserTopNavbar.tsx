@@ -35,7 +35,7 @@ const UserTopNavbar = () => {
     };
   }, []);
   return (
-    <header ref={menuRef} className="bg-white w-full fixed z-40 top-0 right-0 border-b border-gray-200 px-6 py-4">
+    <header ref={menuRef} className="fixed top-0 right-0 z-40 w-full border-b border-crust bg-flour/95 px-6 py-3.5 backdrop-blur-sm">
       <div className="flex items-center justify-between">
         <div className="flex-1" />
 
@@ -44,27 +44,27 @@ const UserTopNavbar = () => {
           {/* User Menu */}
           <div className="flex relative items-center gap-3">
             <div className="hidden text-right sm:block">
-              <p className="text-sm font-medium text-gray-900">{fullName}</p>
+              <p className="text-sm font-semibold text-ink">{fullName}</p>
               {user?.email && (
-                <p className="text-xs text-gray-500">{user.email}</p>
+                <p className="text-xs text-ink-soft">{user.email}</p>
               )}
             </div>
-            <div onClick={toggleMenu} className="w-8 group cursor-pointer h-8 bg-gray-200 rounded-full flex items-center justify-center">
-              <span className="text-sm font-medium text-gray-600">
+            <div onClick={toggleMenu} className="group flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-ink bg-butter">
+              <span className="text-sm font-bold text-ink">
                 {initials}
               </span>
             </div>
             <div className={`absolute right-0 top-12  ${isOpen ? "block" : "hidden"} transition-all duration-200`}>
-              <ul className="bg-white border border-gray-200 rounded-lg p-4 space-y-2 w-48">
-                <li className="text-sm text-gray-600 hover:text-gray-900 cursor-pointer">
+              <ul className="w-48 space-y-1 rounded-md border-[1.5px] border-ink bg-paper p-2 shadow-[4px_4px_0_var(--butter)]">
+                <li className="cursor-pointer rounded px-3 py-2 text-sm font-medium text-ink hover:bg-butter/30">
                   <Link href="/user/settings/profile">Profile</Link>
                 </li>
-                <li className="text-sm text-gray-600 hover:text-gray-900 cursor-pointer">
+                <li className="cursor-pointer rounded px-3 py-2 text-sm font-medium text-ink hover:bg-butter/30">
                   <Link href="/user/settings/security">Security</Link>
                 </li>
                 <li
                   onClick={handleLogout}
-                  className="text-sm text-gray-600 hover:text-gray-900 cursor-pointer"
+                  className="cursor-pointer rounded px-3 py-2 text-sm font-medium text-ink hover:bg-butter/30"
                 >
                   Logout
                 </li>

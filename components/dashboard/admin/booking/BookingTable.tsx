@@ -22,9 +22,9 @@ import { toast } from "sonner";
 type BookingStatus = "PENDING" | "CONFIRMED" | "CANCELLED";
 
 const statusStyles: Record<BookingStatus, string> = {
-  PENDING: "bg-yellow-100 text-yellow-700 border-yellow-200",
-  CONFIRMED: "bg-green-100 text-green-700 border-green-200",
-  CANCELLED: "bg-red-100 text-red-700 border-red-200",
+  PENDING: "bg-[#fbe9b8] text-[#6b4a00] border-[#efd488]",
+  CONFIRMED: "bg-[#dde9dc] text-[#2c5139] border-[#b9d0bb]",
+  CANCELLED: "bg-[#f6d9dd] text-[#8f1b32] border-[#e9b4bc]",
 };
 
 const BookingTable = () => {
@@ -60,20 +60,20 @@ const BookingTable = () => {
 
   if (isLoading) return <Loader />;
   if (isError || !data?.data)
-    return <p className="text-red-500">Failed to load bookings.</p>;
+    return <p className="text-jam-deep">Failed to load bookings.</p>;
 
   const { data: bookings, meta } = data;
 
   return (
     <div className="space-y-6">
-      <Card className="shadow-none rounded-sm">
-        <CardContent className="py-2 px-6">
+      <Card className="gap-0 py-3">
+        <CardContent className="px-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-bold text-green-700">All Bookings</h2>
+            <h2 className="font-display text-2xl text-ink">All Bookings</h2>
             <select
               value={status}
               onChange={handleStatusChange}
-              className="border px-3 py-2 rounded text-sm cursor-pointer"
+              className="field !w-auto !py-2 text-sm"
             >
               <option value="">All Statuses</option>
               <option value="PENDING">Pending</option>
@@ -84,40 +84,40 @@ const BookingTable = () => {
         </CardContent>
       </Card>
 
-      <Card className="shadow-none rounded-sm">
-        <CardContent>
+      <Card className="py-2">
+        <CardContent className="px-3">
           <div className="overflow-x-auto">
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="font-semibold">Date & Time</TableHead>
-                  <TableHead className="font-semibold">Guests</TableHead>
-                  <TableHead className="font-semibold">Total</TableHead>
-                  <TableHead className="font-semibold">Status</TableHead>
-                  <TableHead className="font-semibold">Actions</TableHead>
+                  <TableHead>Date & Time</TableHead>
+                  <TableHead>Guests</TableHead>
+                  <TableHead>Total</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Actions</TableHead>
                 </TableRow>
               </TableHeader>
 
               <TableBody>
                 {bookings.map((booking: any) => (
-                  <TableRow key={booking._id} className="hover:bg-muted/50">
+                  <TableRow key={booking._id}>
                     <TableCell>
-                      <p className="text-sm text-muted-foreground font-medium flex items-center gap-1">
+                      <p className="flex items-center gap-1.5 text-sm font-semibold text-ink">
                         <Calendar className="w-4 h-4" />
                         {new Date(booking.reservationDate).toLocaleDateString()}
                       </p>
-                      <p className="text-sm text-muted-foreground flex items-center gap-1">
+                      <p className="flex items-center gap-1.5 text-sm text-ink-soft">
                         <Clock3 className="w-4 h-4" />
                         {booking.reservationTime}
                       </p>
                     </TableCell>
                     <TableCell>
-                      <span className="text-muted-foreground">
+                      <span className="text-ink">
                         {booking.numberOfGuests}
                       </span>
                     </TableCell>
                     <TableCell>
-                      <span className="text-muted-foreground">
+                      <span className="font-display text-lg text-ink">
                         ${booking.total}
                       </span>
                     </TableCell>
@@ -132,9 +132,9 @@ const BookingTable = () => {
                         }
                         disabled={updatingId === booking._id}
                         aria-label="Booking status"
-                        className={`px-2 py-1 rounded text-xs font-medium border cursor-pointer disabled:cursor-wait disabled:opacity-60 ${
+                        className={`cursor-pointer rounded-[4px] border px-2 py-1 text-[0.6875rem] font-bold tracking-[0.08em] disabled:cursor-wait disabled:opacity-60 ${
                           statusStyles[booking.status as BookingStatus] ??
-                          "bg-gray-100 text-gray-700 border-gray-200"
+                          "bg-crust-soft text-ink border-crust"
                         }`}
                       >
                         <option value="PENDING">PENDING</option>
@@ -149,7 +149,7 @@ const BookingTable = () => {
                         onClick={() =>
                           console.log("Delete booking", booking._id)
                         }
-                        className="cursor-pointer text-red-600 hover:text-red-800 hover:bg-red-50"
+                        className="cursor-pointer text-jam-deep hover:bg-[#f6d9dd] hover:text-jam-deep"
                       >
                         <Trash size={16} />
                       </Button>
@@ -169,11 +169,11 @@ const BookingTable = () => {
           size="sm"
           onClick={() => setPage((prev) => prev - 1)}
           disabled={page <= 1}
-          className="px-4 py-2 border-gray-300 text-gray-700 hover:bg-gray-50"
+          className=""
         >
           Previous
         </Button>
-        <span className="text-gray-700 text-sm">
+        <span className="text-sm font-medium text-ink-soft">
           Page {meta?.page} of {Math.ceil(meta.total / limit)}
         </span>
         <Button
@@ -181,7 +181,7 @@ const BookingTable = () => {
           size="sm"
           onClick={() => setPage((prev) => prev + 1)}
           disabled={page >= Math.ceil(meta.total / limit)}
-          className="px-4 py-2 border-gray-300 text-gray-700 hover:bg-gray-50"
+          className=""
         >
           Next
         </Button>

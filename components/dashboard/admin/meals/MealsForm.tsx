@@ -52,7 +52,7 @@ export default function MealsForm({ onSuccess }: Props) {
 
   return (
     <>
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         <div>
           <Label htmlFor="name">Meal Name</Label>
           <Input
@@ -123,7 +123,8 @@ export default function MealsForm({ onSuccess }: Props) {
 
         <Button
           type="submit"
-          className="cursor-pointer"
+          className="w-full"
+          size="lg"
           disabled={isSubmitting || isLoading}
         >
           {isLoading || isSubmitting ? "Submitting..." : "Create Meal"}

@@ -13,8 +13,8 @@ const Page = () => {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-3xl font-bold text-gray-900">Bookings</h1>
-        <p className="mt-2 text-muted-foreground">
+        <h1 className="page-title" data-reveal="up">Bookings</h1>
+        <p className="page-sub" data-reveal="up" data-reveal-delay="80">
           Manage your reservations
           {user?.email ? ` for ${user.email}` : ""}
         </p>

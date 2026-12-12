@@ -7,7 +7,9 @@ interface ContainerWrapperProps {
 
 const ContainerWrapper = ({ children, className }: ContainerWrapperProps) => {
   return (
-    <div className={`${className} px-5 container mx-auto`}>{children}</div>
+    <div className={`${className ?? ""} container mx-auto px-5 sm:px-8`}>
+      {children}
+    </div>
   );
 };
 

@@ -21,7 +21,7 @@ const BookingSuccess = () => {
 
   if (isError || !data?.data) {
     return (
-      <div className="text-center py-12 text-red-600">
+      <div className="py-12 text-center font-display text-xl text-jam-deep">
         Failed to load booking information.
       </div>
     );
@@ -30,7 +30,7 @@ const BookingSuccess = () => {
   const booking = data.data;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-12">
+    <div className="mx-auto max-w-4xl px-5 py-12 sm:px-8 lg:py-16">
       {/* Animated Success Header */}
       <motion.div
         className="text-center mb-10"
@@ -43,18 +43,18 @@ const BookingSuccess = () => {
           animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: 0.1, type: "spring", stiffness: 100 }}
         >
-          <CheckCircle className="text-green-600 w-16 h-16 mx-auto mb-4" />
+          <span className="inline-block" data-reveal="zoom"><CheckCircle className="mx-auto mb-4 h-16 w-16 text-pantry" /></span>
         </motion.div>
-        <h1 className="text-4xl font-extrabold text-green-800 mb-2">
+        <h1 className="mb-3 text-4xl text-ink sm:text-5xl" data-reveal="up" data-reveal-delay="150">
           Booking Successful!
         </h1>
-        <p className="text-gray-600 text-lg">
+        <p className="text-lg text-ink-soft">
           Thank you for choosing{" "}
-          <span className="font-semibold text-orange-500">FoodieBite</span>.
+          <span className="marker font-semibold text-ink">FoodieBite</span>.
         </p>
-        <p className="mt-2 text-sm text-gray-500">
+        <p className="mt-3 text-sm text-ink-soft">
           Booking Ref:{" "}
-          <span className="font-mono bg-gray-100 px-2 py-0.5 rounded">
+          <span className="rounded border border-crust bg-crust-soft px-2 py-0.5 font-mono text-ink">
             {booking._id}
           </span>
         </p>
@@ -63,15 +63,17 @@ const BookingSuccess = () => {
       {/* Meals Section */}
       {booking.mealIds?.length > 0 && (
         <motion.div
-          className="bg-white border border-gray-100 rounded-lg p-6 shadow-sm mb-8"
+          className="paper mb-8 p-6 sm:p-8"
+          data-reveal="up"
+          data-reveal-delay="250"
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
         >
-          <h3 className="text-xl font-semibold text-green-700 mb-4">
+          <h3 className="mb-4 text-2xl text-ink">
             Selected Meals
           </h3>
-          <ul className="divide-y divide-gray-100">
+          <ul className="divide-y divide-dotted divide-ink/30">
             {booking.mealIds.map((meal: any, i: number) => (
               <motion.li
                 key={meal._id}
@@ -81,20 +83,20 @@ const BookingSuccess = () => {
                 transition={{ delay: 0.3 + i * 0.1 }}
               >
                 <div>
-                  <h4 className="text-md font-semibold text-gray-800">
+                  <h4 className="font-display text-lg text-ink">
                     {meal.name}
                   </h4>
                   {meal.description && (
-                    <p className="text-sm text-gray-500">{meal.description}</p>
+                    <p className="text-sm text-ink-soft">{meal.description}</p>
                   )}
                 </div>
-                <div className="text-green-700 font-bold text-md">
+                <div className="font-display text-xl text-jam">
                   ${meal.price}
                 </div>
               </motion.li>
             ))}
           </ul>
-          <div className="text-right text-lg font-bold text-green-800 mt-4">
+          <div className="mt-4 border-t-2 border-dotted border-ink/40 pt-4 text-right font-display text-2xl text-ink">
             Total: ${booking.total}
           </div>
         </motion.div>
@@ -102,47 +104,49 @@ const BookingSuccess = () => {
 
       {/* Reservation Info */}
       <motion.div
-        className="bg-white border border-gray-100 rounded-lg p-6 shadow-sm"
+        className="paper p-6 sm:p-8"
+          data-reveal="up"
+          data-reveal-delay="350"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4 }}
       >
-        <h3 className="text-xl font-semibold text-gray-800 mb-4">
+        <h3 className="mb-4 text-2xl text-ink">
           Reservation Information
         </h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-700 text-sm">
+        <div className="grid grid-cols-1 gap-5 text-sm text-ink md:grid-cols-2">
           <div>
-            <span className="font-medium text-gray-600">Full Name:</span>
+            <span className="th-small">Full Name:</span>
             <br />
             {booking.firstName} {booking.lastName}
           </div>
           <div>
-            <span className="font-medium text-gray-600">Phone:</span>
+            <span className="th-small">Phone:</span>
             <br />
             {booking.phone}
           </div>
           <div>
-            <span className="font-medium text-gray-600">Email:</span>
+            <span className="th-small">Email:</span>
             <br />
             {booking.email}
           </div>
           <div>
-            <span className="font-medium text-gray-600">Guests:</span>
+            <span className="th-small">Guests:</span>
             <br />
             {booking.numberOfGuests}
           </div>
           <div>
-            <span className="font-medium text-gray-600">Date:</span>
+            <span className="th-small">Date:</span>
             <br />
             {new Date(booking.reservationDate).toLocaleDateString()}
           </div>
           <div>
-            <span className="font-medium text-gray-600">Time:</span>
+            <span className="th-small">Time:</span>
             <br />
             {booking.reservationTime}
           </div>
           <div>
-            <span className="font-medium text-gray-600">Type:</span>
+            <span className="th-small">Type:</span>
             <br />
             {booking.type}
           </div>
@@ -158,13 +162,13 @@ const BookingSuccess = () => {
       >
         <Link
           href="/"
-          className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded text-sm text-center font-medium transition"
+          className="btn btn-primary btn-lg"
         >
           Return to Home
         </Link>
         <Link
           href="/meals"
-          className="bg-gray-100 hover:bg-gray-200 text-gray-800 px-6 py-3 rounded text-sm text-center font-medium transition"
+          className="btn btn-outline btn-lg"
         >
           Check our Meals
         </Link>

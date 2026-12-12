@@ -10,8 +10,8 @@ export default function SettingsLayout({
     <div>
       <div className="flex flex-col gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Settings</h1>
-          <p className="text-gray-600 mt-2">
+          <h1 className="page-title" data-reveal="up">Settings</h1>
+          <p className="page-sub" data-reveal="up" data-reveal-delay="80">
             Manage your account settings and preferences
           </p>
         </div>

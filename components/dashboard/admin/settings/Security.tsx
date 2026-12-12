@@ -4,41 +4,41 @@ const Security = () => {
   return (
     <div>
       <div className="py-6">
-        <h2 className="text-xl font-semibold text-gray-900 mb-6">
+        <h2 className="mb-6 font-display text-2xl text-ink">
           Security Settings
         </h2>
         <div className="space-y-6">
           <div>
-            <h3 className="font-medium text-gray-900 mb-4">Change Password</h3>
+            <h3 className="mb-4 text-lg text-ink">Change Password</h3>
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="field-label">
                   Current Password
                 </label>
                 <input
                   type="password"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                  className="field"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="field-label">
                   New Password
                 </label>
                 <input
                   type="password"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                  className="field"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="field-label">
                   Confirm New Password
                 </label>
                 <input
                   type="password"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                  className="field"
                 />
               </div>
-              <button className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition-colors">
+              <button className="btn btn-primary">
                 Update Password
               </button>
             </div>

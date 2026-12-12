@@ -19,7 +19,7 @@ export default function UserDashboardLayout({
         {/* Main content: pushed right on lg screens */}
         <div className="lg:pl-48 flex flex-col min-h-screen">
           <UserTopNavbar />
-          <main className="px-5 pt-20 pb-5 flex-1 bg-[#f1f7f9]">
+          <main className="flex-1 px-5 pt-24 pb-8 sm:px-8">
             {children}
           </main>
         </div>

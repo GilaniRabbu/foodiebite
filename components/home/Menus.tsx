@@ -54,79 +54,100 @@ const Menus = () => {
   if (isError) {
     return (
       <div className="flex items-center justify-center p-10">
-        <p className="text-xl text-orange-400">No Menu Items Found</p>
+        <p className="font-display text-2xl text-jam">No Menu Items Found</p>
       </div>
     );
   }
 
   return (
-    <div className="bg-cream pb-10 pt-16">
+    <div className="bg-cream pb-10 pt-20">
       <div className="text-center">
         {groupedMeals &&
           Object.entries(groupedMeals).map(([type, meals]) => (
-            <div key={type} className="mb-10">
-              <h3 className="text-2xl lg:text-3xl font-semibold text-center mb-10 text-green-800">
-                {type}
-              </h3>
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 ">
-                {meals.map((meal: any) => (
+            <div key={type} className="mb-16">
+              <div className="mb-10 flex items-center gap-5">
+                <span
+                  aria-hidden="true"
+                  className="h-[5px] flex-1 origin-right border-y border-ink/40"
+                  data-reveal="line"
+                />
+                <h3
+                  className="font-display text-3xl uppercase tracking-[0.14em] text-ink lg:text-4xl"
+                  data-reveal="up"
+                >
+                  {type}
+                </h3>
+                <span
+                  aria-hidden="true"
+                  className="h-[5px] flex-1 origin-left border-y border-ink/40"
+                  data-reveal="line"
+                />
+              </div>
+              <div className="grid grid-cols-1 gap-x-14 gap-y-7 lg:grid-cols-2">
+                {meals.map((meal: any, idx: number) => (
                   <div
                     key={meal._id}
-                    className="flex justify-between items-center gap-5 pb-4 border-gray-200 border-b"
+                    className="flex items-start gap-4 border-b border-crust pb-6"
+                    data-reveal={idx % 2 === 0 ? "left" : "right"}
+                    data-reveal-delay={Math.floor(idx / 2) * 80}
                   >
-                    <div className="flex items-center space-x-4">
-                      {meal.images?.[0]?.url && (
-                        <img
-                          src={meal.images[0].url}
-                          alt={meal.images[0].altText}
-                          className="w-16 h-16 object-cover rounded-md"
-                        />
-                      )}
-                      <div className="text-left">
-                        <h4 className="font-bold text-md text-gray-800 truncate lg:whitespace-normal lg:truncate-none">
+                    {meal.images?.[0]?.url && (
+                      <img
+                        src={meal.images[0].url}
+                        alt={meal.images[0].altText}
+                        className="h-20 w-20 shrink-0 rounded-md border border-crust-deep/50 object-cover"
+                      />
+                    )}
+                    <div className="min-w-0 flex-1 text-left">
+                      <div className="flex items-baseline gap-2">
+                        <h4 className="min-w-0 truncate font-display text-lg leading-tight text-ink lg:whitespace-normal">
                           {meal.name}
                         </h4>
-                        <p className="text-sm text-gray-500 block lg:hidden">
-                          {(meal.description ?? "")
-                            .split(" ")
-                            .slice(0, 10)
-                            .join(" ")}
-                          {(meal.description ?? "").split(" ").length > 10 &&
-                            "..."}
-                        </p>
-                        <p className="text-sm text-gray-500 hidden lg:block mb-1 line-clamp-2">
-                          {meal.description ?? ""}
-                        </p>
-                        <div>
-                          <button
-                            onClick={() => router.push(`/meals/${meal._id}`)}
-                            className="flex items-center gap-1 text-sm cursor-pointer text-green-700"
-                          >
-                            <span>View Details</span>
-                            <ChevronRight className="w-4 h-4" />
-                          </button>
-                        </div>
+                        <span
+                          aria-hidden="true"
+                          className="min-w-4 flex-1 border-b-2 border-dotted border-ink/35"
+                        />
+                        <span className="font-display text-xl text-jam">
+                          ${meal.price}
+                        </span>
+                      </div>
+                      <p className="mt-1 block text-sm leading-relaxed text-ink-soft lg:hidden">
+                        {(meal.description ?? "")
+                          .split(" ")
+                          .slice(0, 10)
+                          .join(" ")}
+                        {(meal.description ?? "").split(" ").length > 10 &&
+                          "..."}
+                      </p>
+                      <p className="mt-1 mb-1 line-clamp-2 hidden text-sm leading-relaxed text-ink-soft lg:block">
+                        {meal.description ?? ""}
+                      </p>
+                      <div>
+                        <button
+                          onClick={() => router.push(`/meals/${meal._id}`)}
+                          className="mt-1 flex cursor-pointer items-center gap-1 text-sm font-semibold text-jam underline-offset-4 hover:underline"
+                        >
+                          <span>View Details</span>
+                          <ChevronRight className="h-4 w-4" />
+                        </button>
                       </div>
                     </div>
 
-                    <div className="flex items-center space-x-4 w-28 justify-end">
-                      <span className="text-lg font-semibold text-green-800">
-                        ${meal.price}
-                      </span>
-                      <input
-                        type="checkbox"
-                        checked={isMealSelected(meal._id)}
-                        onChange={() => handleCheckboxChange(meal)}
-                      />
-                    </div>
+                    <input
+                      type="checkbox"
+                      className="tick mt-0.5"
+                      aria-label={`Select ${meal.name}`}
+                      checked={isMealSelected(meal._id)}
+                      onChange={() => handleCheckboxChange(meal)}
+                    />
                   </div>
                 ))}
               </div>
 
-              <div className="text-center mt-6">
+              <div className="mt-10 text-center" data-reveal="up">
                 <button
                   onClick={handleBookTable}
-                  className="cursor-pointer px-6 py-3 rounded text-lg text-white bg-orange-400 hover:bg-orange-500"
+                  className="btn btn-primary btn-lg"
                 >
                   Book a Table
                 </button>

@@ -11,10 +11,10 @@ const Page = () => {
   return (
     <div className="space-y-4">
       <div className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">
+        <h1 className="page-title" data-reveal="up">
           {fullName ? `Welcome back, ${fullName}!` : "User Dashboard"}
         </h1>
-        <p className="text-muted-foreground">
+        <p className="page-sub !mt-0" data-reveal="up" data-reveal-delay="80">
           {user?.email
             ? `Signed in as ${user.email}. Here's an overview of your dining activity.`
             : "Welcome back! Here's an overview of your dining activity."}

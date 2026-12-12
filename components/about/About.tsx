@@ -3,16 +3,20 @@ import ContainerWrapper from "@/components/common/ContainerWrapper";
 
 export default function About() {
   return (
-    <section className="bg-white py-20">
+    <section className="py-20 lg:py-24">
       <ContainerWrapper>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
           {/* Image Section */}
-          <div className="relative w-full max-w-md mx-auto">
-            <div className="relative aspect-square rounded-full overflow-hidden shadow-2xl border-8 border-white bg-white">
+          <div className="relative mx-auto w-full max-w-md" data-reveal="left">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 translate-x-3 translate-y-3 rounded-t-[999px] rounded-b-md bg-butter"
+            />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-md border-[1.5px] border-ink bg-paper">
               <Image
                 src="/menu-img-3.jpg"
                 alt="Healthy fresh dish"
-                className="object-cover rounded-full"
+                className="object-cover"
                 fill
                 priority
               />
@@ -20,31 +24,27 @@ export default function About() {
           </div>
 
           {/* Content Section */}
-          <div className="space-y-6">
+          <div className="space-y-6" data-reveal="right" data-reveal-delay="150">
             {/* About Us Label */}
-            <div className="inline-block">
-              <span className="text-sm font-semibold uppercase tracking-wider px-4 py-2 rounded-full text-orange-500 bg-orange-100">
-                About Us
-              </span>
-            </div>
+            <p className="eyebrow">About Us</p>
             {/* Main Heading */}
-            <h2 className="text-4xl lg:text-5xl font-bold leading-tight text-gray-900">
+            <h2 className="text-4xl leading-[1.1] text-ink lg:text-5xl">
               We always provide quality food for you
             </h2>
             {/* Description Paragraphs */}
             <div className="space-y-4">
-              <p className="leading-relaxed max-w-xl text-gray-600">
+              <p className="max-w-xl text-lg leading-relaxed text-ink-soft">
                 Lorem ipsum dolor sit amet consectetur adipiscing elit, sed do
                 eiusmod tempor incididunt ut labore et dolore magna aliqua.
               </p>
-              <p className="leading-relaxed max-w-xl text-gray-600">
+              <p className="max-w-xl text-lg leading-relaxed text-ink-soft">
                 Lorem ipsum dolor sit amet consectetur adipiscing elit, sed do
                 eiusmod tempor incididunt ut labore et dolore magna aliqua.
               </p>
             </div>
             {/* View Menu Button */}
             <div className="pt-4">
-              <button className="px-8 py-4 font-semibold rounded-full cursor-pointer shadow transition-all duration-200 text-white bg-green-500 hover:bg-green-600">
+              <button className="btn btn-primary btn-lg">
                 View Menu
               </button>
             </div>

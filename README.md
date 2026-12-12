@@ -55,7 +55,7 @@ The Express + MongoDB API this app consumes lives in [foodiebite-server](https:/
 │   ├── store.ts                  # Store + redux-persist configuration
 │   └── ReduxProvider.tsx         # Provider + PersistGate
 ├── types/                        # Meal and booking types
-├── middleware.ts                 # Redirects /user, /admin and /…/settings shorthands
+├── proxy.ts                      # Redirects /user, /admin and /…/settings shorthands
 ├── next.config.ts                # Remote image patterns + security headers (CSP)
 └── package.json
 ```

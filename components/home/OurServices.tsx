@@ -5,22 +5,22 @@ import ContainerWrapper from "../common/ContainerWrapper";
 
 const services = [
     {
-        icon: <Utensils className="w-8 h-8 text-orange-600" />,
+        icon: <Utensils className="h-7 w-7 text-jam" />,
         title: "Fine Dining",
         description: "Savor gourmet meals crafted by award-winning chefs in an upscale ambiance.",
     },
     {
-        icon: <BellRing className="w-8 h-8 text-orange-600" />,
+        icon: <BellRing className="h-7 w-7 text-jam" />,
         title: "Table Reservation",
         description: "Easily book your table online to enjoy uninterrupted service.",
     },
     {
-        icon: <Truck className="w-8 h-8 text-orange-600" />,
+        icon: <Truck className="h-7 w-7 text-jam" />,
         title: "Express Delivery",
         description: "Hot and fresh meals delivered swiftly to your door.",
     },
     {
-        icon: <Wine className="w-8 h-8 text-orange-600" />,
+        icon: <Wine className="h-7 w-7 text-jam" />,
         title: "Curated Bar",
         description: "Exclusive wines and spirits selected to elevate your palate.",
     },
@@ -28,38 +28,36 @@ const services = [
 
 export default function OurServices() {
     return (
-        <section className="relative py-20 bg-gradient-to-br  from-[#fff8f3] via-[#fdf3ec] to-[#ffe9d6] ">
+        <section className="bg-crust-soft py-20 lg:py-24">
             <ContainerWrapper>
-                <div className="text-center max-w-3xl mx-auto mb-16">
-                    <h2 className="text-4xl sm:text-5xl font-extrabold text-gray-800 tracking-tight mb-4">
+                <div className="mb-14 grid items-end gap-6 lg:grid-cols-2 lg:gap-16">
+                    <h2 className="text-4xl leading-tight text-ink sm:text-5xl" data-reveal="up">
                         Our Signature Services
                     </h2>
-                    <p className="text-gray-600 text-lg leading-relaxed">
+                    <p className="text-lg leading-relaxed text-ink-soft lg:pb-2" data-reveal="up" data-reveal-delay="120">
                         Experience culinary excellence and top-tier hospitality crafted just for you.
                     </p>
                 </div>
 
-                <div className="grid gap-10 grid-cols-1 container mx-auto  sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                     {services.map((service, index) => (
                         <div
                             key={index}
-                            className="group bg-white/80 backdrop-blur-md border border-white/30 rounded-2xl p-8 text-center shadow-xl transition-transform duration-300 hover:scale-105 hover:shadow-2xl"
+                            className="cutout group rounded-lg border border-crust-deep/60 border-t-4 border-t-jam bg-paper p-7"
+                            data-reveal="up"
+                            data-reveal-delay={index * 110}
                         >
-                            <div className="flex justify-center items-center mb-6">
-                                <div className="w-16 h-16 rounded-full bg-orange-100 flex items-center justify-center shadow-md group-hover:rotate-6 transition-transform">
-                                    {service.icon}
-                                </div>
+                            <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-md border border-crust bg-butter/35">
+                                {service.icon}
                             </div>
-                            <h3 className="text-xl font-semibold text-gray-800 mb-2">
+                            <h3 className="mb-2 font-display text-2xl text-ink">
                                 {service.title}
                             </h3>
-                            <p className="text-gray-600 text-sm">{service.description}</p>
+                            <p className="text-sm leading-relaxed text-ink-soft">{service.description}</p>
                         </div>
                     ))}
                 </div>
-
             </ContainerWrapper>
-            <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-white/40 via-transparent to-transparent opacity-30"></div>
         </section>
     );
 }

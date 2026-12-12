@@ -7,8 +7,8 @@ const page = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Bookings</h1>
-          <p className="text-gray-600 mt-2">
+          <h1 className="page-title" data-reveal="up">Bookings</h1>
+          <p className="page-sub" data-reveal="up" data-reveal-delay="80">
             Admin dashboard for managing all bookings
           </p>
         </div>

@@ -15,7 +15,7 @@ export default function AdminOverview() {
 
   if (isLoading) return <Loader />;
   if (isError || !data?.data)
-    return <p className="text-red-500">Failed to load stats</p>;
+    return <p className="text-jam-deep">Failed to load stats</p>;
 
   const bookings = data.data;
 
@@ -35,28 +35,28 @@ export default function AdminOverview() {
       label: "Total Bookings",
       value: totalBookings,
       icon: Calendar,
-      color: "text-blue-600",
+      color: "text-pantry",
       description: "All customer reservations",
     },
     {
       label: "Total Revenue",
       value: `$${totalRevenue.toLocaleString()}`,
       icon: DollarSign,
-      color: "text-green-600",
+      color: "text-jam",
       description: "Revenue from orders",
     },
     {
       label: "Total Meals Dist.",
       value: totalMealsOrdered,
       icon: Utensils,
-      color: "text-purple-600",
+      color: "text-ink",
       description: "All meals across bookings",
     },
     {
       label: "Total Customers",
       value: totalUsers,
       icon: Users,
-      color: "text-orange-600",
+      color: "text-[#7a5230]",
       description: "Unique customers served",
     },
   ];
@@ -65,8 +65,8 @@ export default function AdminOverview() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold text-gray-900">Admin Dashboard</h1>
-        <p className="text-gray-600 mt-2">
+        <h1 className="page-title" data-reveal="up">Admin Dashboard</h1>
+        <p className="page-sub" data-reveal="up" data-reveal-delay="80">
           Here&apos;s a snapshot of the restaurant&apos;s performance.
         </p>
       </div>
@@ -78,18 +78,23 @@ export default function AdminOverview() {
           return (
             <Card
               key={index}
-              className="relative overflow-hidden rounded-sm shadow-none"
+              className="relative gap-0 overflow-hidden border-t-4 border-t-butter py-5"
+              data-reveal="up"
+              data-reveal-delay={index * 90}
             >
               <CardContent>
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-gray-600 mb-1">{stat.label}</p>
-                    <p className="text-2xl font-bold text-gray-900">
+                    <p className="th-small mb-2">{stat.label}</p>
+                    <p className="font-display text-4xl leading-none text-ink">
                       {stat.value}
                     </p>
+                    <p className="mt-2 text-xs text-ink-soft">
+                      {stat.description}
+                    </p>
                   </div>
-                  <div className={`p-3 rounded-lg bg-gray-100 ${stat.color}`}>
-                    <Icon className="w-6 h-6" />
+                  <div className={`rounded-md border border-crust bg-crust-soft p-3 ${stat.color}`}>
+                    <Icon className="h-6 w-6" />
                   </div>
                 </div>
               </CardContent>
@@ -98,12 +103,12 @@ export default function AdminOverview() {
         })}
       </div>
       <div className="pt-5 pb-10 grid gap-4 grid-cols-1 md:grid-cols-2">
-        <Card className="relative overflow-hidden rounded-sm shadow-none">
+        <Card className="relative overflow-hidden" data-reveal="up" data-reveal-delay="150">
           <CardContent>
             <MealTypePieChart />
           </CardContent>
         </Card>
-        <Card className="relative overflow-hidden rounded-sm shadow-none">
+        <Card className="relative overflow-hidden" data-reveal="up" data-reveal-delay="300">
           <CardContent>
             <MealTypeCostPieChart />
           </CardContent>

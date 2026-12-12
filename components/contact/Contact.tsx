@@ -33,43 +33,39 @@ export default function ContactUs() {
   };
 
   return (
-    <section className="py-10 bg-white">
-      <div className="grid grid-cols-1 lg:grid-cols-2 ">
+    <section className="py-16">
+      <div className="grid grid-cols-1 overflow-hidden rounded-lg border-[1.5px] border-ink lg:grid-cols-2" data-reveal="up">
         {/* Left Side - Dark Background with Image */}
-        <div className="relative bg-gradient-to-br rounded-lg from-gray-900 via-gray-800 to-black p-8 flex flex-col justify-between">
+        <div className="relative flex flex-col justify-between bg-ink p-8 sm:p-10">
           {/* Background Pattern */}
-          <div className="absolute inset-0 opacity-10">
-            <div className="absolute top-20 left-20 w-32 h-32  border-white/20 rounded-lg transform rotate-12"></div>
-            <div className="absolute bottom-40 right-16 w-24 h-24 border border-white/20 rounded-lg transform -rotate-12"></div>
-            <div className="absolute top-1/2 left-1/4 w-16 h-16 border border-white/20 rounded-lg transform rotate-45"></div>
+          <div className="absolute inset-0 opacity-20">
+            <div className="absolute top-20 left-20 w-32 h-32 border border-flour/30 rounded-md transform rotate-12"></div>
+            <div className="absolute bottom-40 right-16 w-24 h-24 border border-flour/30 rounded-md transform -rotate-12"></div>
+            <div className="absolute top-1/2 left-1/4 w-16 h-16 border border-flour/30 rounded-md transform rotate-45"></div>
           </div>
 
           {/* Logo/Brand */}
           <div className="relative z-10">
-            <Logo />
+            <Logo tone="dark" />
           </div>
 
           {/* Central Visual Element */}
           <div className="relative z-10 flex-1 py-16 flex items-center justify-center">
             <div className="relative">
-              {/* 3D Cube Effect */}
-              <div className="relative w-40 h-40 mx-auto">
-                <div className="absolute inset-0 bg-gradient-to-br from-red-500 via-red-600 to-red-800 rounded-2xl transform rotate-12 shadow-2xl"></div>
-                <div className="absolute inset-2 bg-gradient-to-br from-red-400 via-red-500 to-red-700 rounded-xl transform -rotate-6 shadow-xl"></div>
-                <div className="absolute inset-4 bg-gradient-to-br from-red-300 via-red-400 to-red-600 rounded-lg shadow-lg flex items-center justify-center">
-                  <div className="text-white text-4xl font-bold">🍽️</div>
+              {/* Stacked plates */}
+              <div className="relative w-40 h-40 mx-auto" data-reveal="zoom" data-reveal-delay="350">
+                <div className="absolute inset-0 rounded-full bg-jam rotate-12"></div>
+                <div className="absolute inset-3 rounded-full border-4 border-flour bg-paper -rotate-6"></div>
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="text-5xl">🍽️</div>
                 </div>
               </div>
-
-              {/* Decorative Elements */}
-              <div className="absolute -bottom-8 -left-8 w-16 h-16 bg-green-500/20 rounded-full blur-xl"></div>
-              <div className="absolute -top-4 -right-6 w-12 h-12 bg-orange-500/20 rounded-full blur-lg"></div>
             </div>
           </div>
 
           {/* Testimonial */}
-          <div className="relative z-10 bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
-            <p className="text-white/90 text-sm leading-relaxed mb-4">
+          <div className="relative z-10 rounded-md border border-flour/25 bg-flour/10 p-6" data-reveal="up" data-reveal-delay="500">
+            <p className="mb-4 text-sm leading-relaxed text-flour/90">
               &quot;Dining at FoodieBite has been an absolute pleasure from
               start to finish. Their team&apos;s expertise in culinary arts
               allowed them to bring our vision to life with precision and
@@ -78,10 +74,10 @@ export default function ContactUs() {
               identity.&quot;
             </p>
             <div>
-              <div className="text-white font-semibold text-sm italic">
+              <div className="font-display text-base italic text-butter">
                 Maria Johnson
               </div>
-              <div className="text-white/70 text-xs italic">
+              <div className="text-xs italic text-flour/70">
                 Food Critic at Culinary Excellence
               </div>
             </div>
@@ -89,20 +85,20 @@ export default function ContactUs() {
           {/* Contact Info */}
           <div className="mt-12 ">
             <div className="grid grid-cols-1 sm:grid-cols-2 w-full gap-6 text-sm">
-              <div className="flex items-center gap-2 text-white">
-                <MapPin className="w-4 h-4" />
+              <div className="flex items-center gap-2 text-flour">
+                <MapPin className="w-4 h-4 text-butter" />
                 <span>123 Main Street, Downtown</span>
               </div>
-              <div className="flex items-center gap-2 text-white">
-                <Phone className="w-4 h-4" />
+              <div className="flex items-center gap-2 text-flour">
+                <Phone className="w-4 h-4 text-butter" />
                 <span>+880 123-4567</span>
               </div>
-              <div className="flex items-center gap-2 text-white">
-                <Mail className="w-4 h-4" />
+              <div className="flex items-center gap-2 text-flour">
+                <Mail className="w-4 h-4 text-butter" />
                 <span>foodiebite@gmail.com</span>
               </div>
-              <div className="flex items-center gap-2 text-white">
-                <Clock className="w-4 h-4" />
+              <div className="flex items-center gap-2 text-flour">
+                <Clock className="w-4 h-4 text-butter" />
                 <span>Mon-Sun 9AM-11PM</span>
               </div>
             </div>
@@ -110,11 +106,11 @@ export default function ContactUs() {
         </div>
 
         {/* Right Side - Contact Form */}
-        <div className="py-10 sm:p-8 flex flex-col justify-center">
+        <div className="flex flex-col justify-center bg-paper px-6 py-10 sm:p-10">
           <div className="w-full">
             {/* Header */}
             <div className="mb-8">
-              <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+              <h2 className="mb-4 text-3xl text-ink lg:text-4xl">
                 Have a reservation in mind? Let&apos;s plan it together.
               </h2>
             </div>
@@ -126,7 +122,7 @@ export default function ContactUs() {
                 <div>
                   <label
                     htmlFor="firstName"
-                    className="block text-sm font-medium text-gray-700 mb-2"
+                    className="field-label"
                   >
                     First name
                   </label>
@@ -137,14 +133,14 @@ export default function ContactUs() {
                     value={formData.firstName}
                     onChange={handleInputChange}
                     placeholder="First Name"
-                    className="w-full outline-none px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent transition-colors"
+                    className="field"
                     required
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="lastName"
-                    className="block text-sm font-medium text-gray-700 mb-2"
+                    className="field-label"
                   >
                     Last name
                   </label>
@@ -155,7 +151,7 @@ export default function ContactUs() {
                     value={formData.lastName}
                     onChange={handleInputChange}
                     placeholder="Last Name"
-                    className="w-full px-4 py-2.5 outline-none border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent transition-colors"
+                    className="field"
                     required
                   />
                 </div>
@@ -165,7 +161,7 @@ export default function ContactUs() {
               <div>
                 <label
                   htmlFor="email"
-                  className="block text-sm font-medium text-gray-700 mb-2"
+                  className="field-label"
                 >
                   Email address
                 </label>
@@ -176,7 +172,7 @@ export default function ContactUs() {
                   value={formData.email}
                   onChange={handleInputChange}
                   placeholder="Email address"
-                  className="w-full px-4 py-2.5 border outline-none border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent transition-colors"
+                  className="field"
                   required
                 />
               </div>
@@ -184,7 +180,7 @@ export default function ContactUs() {
               <div>
                 <label
                   htmlFor="phone"
-                  className="block text-sm font-medium text-gray-700 mb-2"
+                  className="field-label"
                 >
                   Phone Number
                 </label>
@@ -195,7 +191,7 @@ export default function ContactUs() {
                   value={formData.phone}
                   onChange={handleInputChange}
                   placeholder="Phone Number"
-                  className="w-full px-4 py-2.5 border outline-none border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent transition-colors"
+                  className="field"
                   required
                 />
               </div>
@@ -203,7 +199,7 @@ export default function ContactUs() {
               <div>
                 <label
                   htmlFor="subject"
-                  className="block text-sm font-medium text-gray-700 mb-2"
+                  className="field-label"
                 >
                   Subject
                 </label>
@@ -212,7 +208,7 @@ export default function ContactUs() {
                   name="subject"
                   value={formData.subject}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-2.5 text-gray-500 border border-gray-300 rounded-lg focus:ring-2 outline-none focus:ring-red-500 focus:border-transparent transition-colors"
+                  className="field"
                   required
                 >
                   <option value="">Select a subject</option>
@@ -230,7 +226,7 @@ export default function ContactUs() {
               <div>
                 <label
                   htmlFor="message"
-                  className="block text-sm font-medium text-gray-700 mb-2"
+                  className="field-label"
                 >
                   Message
                 </label>
@@ -241,7 +237,7 @@ export default function ContactUs() {
                   onChange={handleInputChange}
                   placeholder="Any additional information..."
                   rows={4}
-                  className="w-full outline-none px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent transition-colors "
+                  className="field"
                   required
                 />
               </div>
@@ -249,7 +245,7 @@ export default function ContactUs() {
               {/* Submit Button */}
               <button
                 type="submit"
-                className="w-full bg-gray-900 hover:bg-gray-800 text-white cursor-pointer font-semibold py-4 px-6 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2"
+                className="btn btn-ink btn-block btn-lg"
               >
                 <Send className="w-4 h-4" />
                 Send Message

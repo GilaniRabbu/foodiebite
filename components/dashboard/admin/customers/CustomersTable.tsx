@@ -26,7 +26,7 @@ const CustomerTable = () => {
   if (isLoading) return <Loader />;
   if (isError || !data?.data)
     return (
-      <p className="text-center text-red-500 font-medium">
+      <p className="text-center font-medium text-jam-deep">
         Failed to load bookings.
       </p>
     );
@@ -58,30 +58,30 @@ const CustomerTable = () => {
 
   return (
     <div className="space-y-10 mb-5">
-      <div className="py-4 border-b">
-        <h1 className="text-3xl font-bold text-gray-900">Customers Details</h1>
+      <div className="border-b border-dotted border-ink/30 pb-4">
+        <h1 className="page-title" data-reveal="up">Customers Details</h1>
       </div>
 
       {Object.entries(groupedByEmail).map(([email, bookings]) => {
         const { firstName, lastName, phone } = bookings[0];
         return (
-          <div key={email} className="space-y-4 p-4 border rounded-sm">
+          <div key={email} className="paper space-y-4 p-5 sm:p-6">
             <div className="space-y-2">
               <div className="flex items-center gap-2">
-                <User className="w-3 h-3 sm:w-4 sm:h-4 text-indigo-600" />
-                <p className="text-sm sm:text-lg font-semibold text-gray-800">
+                <User className="w-3 h-3 sm:w-4 sm:h-4 text-jam" />
+                <p className="text-sm font-semibold text-ink sm:text-base">
                   {firstName} {lastName}
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <Mail className="w-3 h-3 sm:w-4 sm:h-4 text-indigo-500" />
-                <p className="text-sm sm:text-lg font-semibold text-gray-800">
+                <Mail className="w-3 h-3 sm:w-4 sm:h-4 text-jam" />
+                <p className="text-sm font-semibold text-ink sm:text-base">
                   {email}
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <Phone className="w-3 h-3 sm:w-4 sm:h-4 text-indigo-500" />
-                <p className="text-sm sm:text-lg font-semibold text-gray-800">
+                <Phone className="w-3 h-3 sm:w-4 sm:h-4 text-jam" />
+                <p className="text-sm font-semibold text-ink sm:text-base">
                   {phone}
                 </p>
               </div>
@@ -102,34 +102,34 @@ const CustomerTable = () => {
                   {bookings.map((booking) => (
                     <TableRow key={booking._id}>
                       <TableCell>
-                        <div className="flex items-center gap-2 text-gray-600">
-                          <Calendar className="w-4 h-4 text-indigo-500" />
+                        <div className="flex items-center gap-2 text-ink-soft">
+                          <Calendar className="w-4 h-4 text-jam" />
                           {new Date(
                             booking.reservationDate
                           ).toLocaleDateString()}
                         </div>
                       </TableCell>
                       <TableCell>
-                        <div className="flex items-center gap-2 text-gray-600">
-                          <Clock3 className="w-4 h-4 text-indigo-500" />
+                        <div className="flex items-center gap-2 text-ink-soft">
+                          <Clock3 className="w-4 h-4 text-jam" />
                           {booking.reservationTime}
                         </div>
                       </TableCell>
                       <TableCell>
                         {booking.numberOfGuests}{" "}
-                        <span className="text-xs text-gray-600">
+                        <span className="text-xs text-ink-soft">
                           ({booking.type})
                         </span>
                       </TableCell>
                       <TableCell>$ {booking.total}</TableCell>
                       <TableCell>
                         <span
-                          className={`px-2 py-1 rounded text-xs font-medium ${
+                          className={`tag ${
                             booking.status === "PENDING"
-                              ? "bg-yellow-100 text-yellow-700"
+                              ? "tag-pending"
                               : booking.status === "CONFIRMED"
-                              ? "bg-green-100 text-green-700"
-                              : "bg-red-100 text-red-700"
+                              ? "tag-confirmed"
+                              : "tag-cancelled"
                           }`}
                         >
                           {booking.status}
@@ -141,14 +141,14 @@ const CustomerTable = () => {
               </Table>
 
               {/* Summary */}
-              <div className="space-y-2 text-sm mt-4 pt-4 border-t">
-                <p className="font-medium text-gray-700">
+              <div className="mt-4 space-y-2 border-t border-dotted border-ink/30 pt-4 text-sm">
+                <p className="font-medium text-ink-soft">
                   Total Orders:{" "}
-                  <span className="font-bold">{bookings.length}</span>
+                  <span className="font-bold text-ink">{bookings.length}</span>
                 </p>
-                <p className="font-medium text-gray-700">
+                <p className="font-medium text-ink-soft">
                   Total Spend:{" "}
-                  <span className="font-bold">
+                  <span className="font-bold text-ink">
                     $
                     {bookings.reduce(
                       (acc: number, curr: any) => acc + Number(curr.total),

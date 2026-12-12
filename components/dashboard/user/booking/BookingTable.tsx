@@ -62,7 +62,7 @@ export default function BookingTable({ userId }: Props) {
       accessorKey: "_id",
       header: "Booking ID",
       cell: ({ getValue }) => (
-        <div className="text-xs truncate max-w-[200px]">
+        <div className="max-w-[200px] truncate font-mono text-xs text-ink-soft">
           {getValue() as string}
         </div>
       ),
@@ -70,9 +70,18 @@ export default function BookingTable({ userId }: Props) {
     {
       accessorKey: "status",
       header: "Status",
-      cell: ({ getValue }) => (
-        <div className="capitalize">{getValue() as string}</div>
-      ),
+      cell: ({ getValue }) => {
+        const v = getValue() as string;
+        const cls =
+          v === "CONFIRMED"
+            ? "tag-confirmed"
+            : v === "PENDING"
+            ? "tag-pending"
+            : v === "CANCELLED"
+            ? "tag-cancelled"
+            : "tag-neutral";
+        return <span className={`tag ${cls}`}>{v}</span>;
+      },
     },
     {
       accessorKey: "total",
@@ -103,14 +112,14 @@ export default function BookingTable({ userId }: Props) {
 
   if (isLoading) return <Loader />;
   if (error)
-    return <div className="text-red-500">Failed to load Booking data.</div>;
+    return <div className="text-jam-deep">Failed to load Booking data.</div>;
 
   return (
-    <div className="p-4 border shadow-none rounded-sm bg-white">
-      <h2 className="text-xl font-semibold mb-4">All Bookings (Table)</h2>
+    <div className="paper p-5 sm:p-6">
+      <h2 className="mb-4 font-display text-2xl text-ink">All Bookings (Table)</h2>
 
       {bookings.length === 0 ? (
-        <p>No bookings found.</p>
+        <p className="text-ink-soft">No bookings found.</p>
       ) : (
         <Table>
           <TableHeader>

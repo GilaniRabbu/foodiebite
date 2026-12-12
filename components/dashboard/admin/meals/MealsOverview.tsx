@@ -32,7 +32,7 @@ const MealsOverview = () => {
   if (isLoading) <Loader />;
 
   if (isError || !data?.data) {
-    return <div className="text-red-500">Failed to load meals.</div>;
+    return <div className="text-jam-deep">Failed to load meals.</div>;
   }
 
   const meals = data.data;
@@ -40,60 +40,60 @@ const MealsOverview = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Meals Management</h1>
-        <p className="mt-1 text-muted-foreground">
+        <h1 className="page-title" data-reveal="up">Meals Management</h1>
+        <p className="page-sub" data-reveal="up" data-reveal-delay="80">
           Manage your restaurant&apos;s menu items and pricing
         </p>
       </div>
 
       <div className="grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
-        <Card className="shadow-none rounded-md">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Meals</CardTitle>
+        <Card className="gap-2 border-t-4 border-t-butter py-5" data-reveal="up" data-reveal-delay="0">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-0">
+            <CardTitle className="!font-sans !text-[0.6875rem] !leading-none font-bold uppercase tracking-[0.1em] text-ink-soft">Total Meals</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">28</div>
-            <p className="text-xs text-muted-foreground">+2 from last month</p>
+            <div className="font-display text-4xl leading-none text-ink">28</div>
+            <p className="text-xs text-ink-soft">+2 from last month</p>
           </CardContent>
         </Card>
-        <Card className="shadow-none rounded-md">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Active Meals</CardTitle>
+        <Card className="gap-2 border-t-4 border-t-butter py-5" data-reveal="up" data-reveal-delay="90">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-0">
+            <CardTitle className="!font-sans !text-[0.6875rem] !leading-none font-bold uppercase tracking-[0.1em] text-ink-soft">Active Meals</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">20</div>
-            <p className="text-xs text-muted-foreground">Currently available</p>
+            <div className="font-display text-4xl leading-none text-ink">20</div>
+            <p className="text-xs text-ink-soft">Currently available</p>
           </CardContent>
         </Card>
-        <Card className="shadow-none rounded-md">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Categories</CardTitle>
+        <Card className="gap-2 border-t-4 border-t-butter py-5" data-reveal="up" data-reveal-delay="180">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-0">
+            <CardTitle className="!font-sans !text-[0.6875rem] !leading-none font-bold uppercase tracking-[0.1em] text-ink-soft">Categories</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">5</div>
-            <p className="text-xs text-muted-foreground">
+            <div className="font-display text-4xl leading-none text-ink">5</div>
+            <p className="text-xs text-ink-soft">
               Different categories
             </p>
           </CardContent>
         </Card>
-        <Card className="shadow-none rounded-md">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Avg. Price</CardTitle>
+        <Card className="gap-2 border-t-4 border-t-butter py-5" data-reveal="up" data-reveal-delay="270">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-0">
+            <CardTitle className="!font-sans !text-[0.6875rem] !leading-none font-bold uppercase tracking-[0.1em] text-ink-soft">Avg. Price</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">$18</div>
-            <p className="text-xs text-muted-foreground">Across all meals</p>
+            <div className="font-display text-4xl leading-none text-ink">$18</div>
+            <p className="text-xs text-ink-soft">Across all meals</p>
           </CardContent>
         </Card>
       </div>
 
-      <div className="border rounded-md p-4 flex gap-4 flex-wrap items-center justify-between">
-        <h2 className="text-xl md:text-2xl font-semibold text-gray-800">
+      <div className="paper-flat flex flex-wrap items-center justify-between gap-4 p-4 sm:px-6">
+        <h2 className="font-display text-xl text-ink md:text-2xl">
           All Meals Details
         </h2>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
-            <Button className="px-4 py-2 cursor-pointer text-sm rounded-md bg-indigo-600 text-white">
+            <Button>
               Create Meal
             </Button>
           </DialogTrigger>
@@ -110,7 +110,7 @@ const MealsOverview = () => {
           </DialogContent>
         </Dialog>
       </div>
-      <div className="overflow-x-auto">
+      <div className="paper-flat overflow-x-auto px-2 py-1" data-reveal="up">
         <Table>
           <TableHeader>
             <TableRow>
@@ -132,25 +132,23 @@ const MealsOverview = () => {
                       alt={meal.images?.[0]?.altText || "Meal image"}
                       width={50}
                       height={50}
-                      className="rounded-md object-cover aspect-square"
+                      className="aspect-square rounded-md border border-crust object-cover"
                     />
                   </div>
                 </TableCell>
-                <TableCell className="font-medium text-gray-800">
+                <TableCell className="font-display text-base text-ink">
                   {meal.name}
                 </TableCell>
                 <TableCell>
-                  <span className="text-xs rounded px-2 py-1 bg-indigo-100 text-indigo-700">
+                  <span className="tag tag-neutral">
                     {meal.type}
                   </span>
                 </TableCell>
-                <TableCell>${meal.price.toFixed(2)}</TableCell>
+                <TableCell className="font-display text-lg text-ink">${meal.price.toFixed(2)}</TableCell>
                 <TableCell>
                   <span
-                    className={`px-2 py-0.5 text-xs font-medium rounded ${
-                      meal.isAvailable
-                        ? "bg-green-100 text-green-700"
-                        : "bg-red-100 text-red-700"
+                    className={`tag ${
+                      meal.isAvailable ? "tag-confirmed" : "tag-cancelled"
                     }`}
                   >
                     {meal.isAvailable ? "Yes" : "No"}
@@ -160,7 +158,7 @@ const MealsOverview = () => {
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="cursor-pointer text-red-600 hover:text-red-800 hover:bg-red-50"
+                    className="cursor-pointer text-jam-deep hover:bg-[#f6d9dd] hover:text-jam-deep"
                     // onClick={() => handleDelete(meal._id)}
                   >
                     <Trash2 size={16} />

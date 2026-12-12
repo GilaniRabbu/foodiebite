@@ -17,11 +17,12 @@ const Pagination: React.FC<PaginationProps> = ({
     const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
 
     return (
-        <div className="flex items-center justify-center space-x-1 mt-4">
+        <div className="mt-6 flex items-center justify-center gap-1.5">
             <button
                 onClick={() => onPageChange(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="p-2 cursor-pointer text-gray-500 hover:text-black disabled:opacity-30"
+                aria-label="Previous page"
+                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-md text-ink hover:bg-crust-soft disabled:cursor-not-allowed disabled:opacity-30"
             >
                 <ChevronLeft size={20} />
             </button>
@@ -30,9 +31,10 @@ const Pagination: React.FC<PaginationProps> = ({
                 <button
                     key={page}
                     onClick={() => onPageChange(page)}
-                    className={`px-3 cursor-pointer py-1 rounded ${currentPage === page
-                        ? 'bg-orange-500 text-white'
-                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                    aria-current={currentPage === page ? 'page' : undefined}
+                    className={`h-10 min-w-10 cursor-pointer rounded-md border-[1.5px] px-3 font-display text-base transition-colors ${currentPage === page
+                        ? 'border-ink bg-ink text-butter'
+                        : 'border-transparent bg-transparent text-ink hover:border-crust-deep hover:bg-paper'
                         }`}
                 >
                     {page}
@@ -42,7 +44,8 @@ const Pagination: React.FC<PaginationProps> = ({
             <button
                 onClick={() => onPageChange(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="p-2 cursor-pointer text-gray-500 hover:text-black disabled:opacity-30"
+                aria-label="Next page"
+                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-md text-ink hover:bg-crust-soft disabled:cursor-not-allowed disabled:opacity-30"
             >
                 <ChevronRight size={20} />
             </button>

@@ -1,16 +1,20 @@
 import Image from "next/image";
 import ContainerWrapper from "@/components/common/ContainerWrapper";
+import CountUp from "@/components/common/CountUp";
 
 interface StatItemProps {
   label: string;
   value: string;
   color: string;
+  delay?: number;
 }
 
-const StatItem = ({ label, value, color }: StatItemProps) => (
-  <div className="text-center">
-    <div className={`text-4xl font-bold mb-1 ${color}`}>{value}</div>
-    <div className="text-sm font-medium text-gray-600">{label}</div>
+const StatItem = ({ label, value, color, delay = 0 }: StatItemProps) => (
+  <div className="border-l-4 border-butter pl-5" data-reveal="up" data-reveal-delay={delay}>
+    <div className={`mb-1 font-display text-5xl ${color}`}>
+      <CountUp value={value} />
+    </div>
+    <div className="text-sm font-semibold text-ink-soft">{label}</div>
   </div>
 );
 
@@ -19,26 +23,26 @@ export default function Facts() {
     {
       label: "Satisfied Clients",
       value: "250+",
-      color: "text-red-500",
+      color: "text-jam",
     },
     {
       label: "Food Categories",
       value: "145+",
-      color: "text-orange-500",
+      color: "text-pantry",
     },
     {
       label: "Award Win",
       value: "25+",
-      color: "text-yellow-500",
+      color: "text-ink",
     },
   ];
 
   return (
-    <section className="bg-orange-50 py-20">
+    <section className="border-y border-crust bg-crust-soft py-20 lg:py-24">
       <ContainerWrapper>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
           {/* Image Section */}
-          <div className="relative">
+          <div className="relative" data-reveal="left">
             <div className="relative w-full max-w-md mx-auto">
               {/* Decorative dots */}
               <div className="absolute -top-4 -right-4 w-20 h-20 opacity-30">
@@ -46,15 +50,15 @@ export default function Facts() {
                   {[...Array(16)].map((_, i) => (
                     <div
                       key={i}
-                      className="w-2 h-2 bg-orange-400 rounded-full"
+                      className="h-2 w-2 rounded-full bg-jam"
                     ></div>
                   ))}
                 </div>
               </div>
 
               {/* Main image */}
-              <div className="relative p-1 rounded-full overflow-hidden bg-gradient-to-br from-red-500 to-orange-600">
-                <div className="relative aspect-square rounded-full overflow-hidden bg-white">
+              <div className="relative rounded-md border-[1.5px] border-ink bg-paper p-3 shadow-[8px_8px_0_var(--jam)]">
+                <div className="relative aspect-square overflow-hidden rounded-sm bg-crust-soft">
                   <Image
                     src="/menu-img-1.jpg"
                     alt="Chef holding a delicious burger"
@@ -71,7 +75,7 @@ export default function Facts() {
                   {[...Array(9)].map((_, i) => (
                     <div
                       key={i}
-                      className="w-2 h-2 bg-orange-400 rounded-full"
+                      className="h-2 w-2 rounded-full bg-jam"
                     ></div>
                   ))}
                 </div>
@@ -83,26 +87,27 @@ export default function Facts() {
           <div className="space-y-8">
             {/* Main heading */}
             <div>
-              <h2 className="text-4xl lg:text-5xl font-bold leading-tight text-gray-900">
+              <h2 className="text-4xl leading-[1.1] text-ink lg:text-5xl" data-reveal="up" data-reveal-delay="100">
                 We provide more than a{" "}
-                <span className="text-yellow-500">variety of services.</span>
+                <span className="marker" data-reveal="marker" data-reveal-delay="800">variety of services.</span>
               </h2>
             </div>
 
             {/* Description */}
-            <p className="text-lg leading-relaxed text-gray-600">
+            <p className="text-lg leading-relaxed text-ink-soft" data-reveal="up" data-reveal-delay="220">
               This type of restaurant typically serves food and beverages, along
               with light refreshments such as baked goods or snacks.
             </p>
 
             {/* Statistics */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-12 py-6">
+            <div className="grid grid-cols-1 gap-8 py-4 sm:grid-cols-3">
               {stats.map((stat, index) => (
                 <StatItem
                   key={index}
                   label={stat.label}
                   value={stat.value}
                   color={stat.color}
+                  delay={index * 120}
                 />
               ))}
             </div>

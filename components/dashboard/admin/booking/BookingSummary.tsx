@@ -32,29 +32,29 @@ const BookingSummary = () => {
       title: "Total Bookings",
       value: total,
       icon: CalendarIcon,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
+      iconBg: "bg-crust-soft",
+      iconColor: "text-ink",
     },
     {
       title: "Confirmed Bookings",
       value: confirmed,
       icon: ConfirmedIcon,
-      iconBg: "bg-green-100",
-      iconColor: "text-green-600",
+      iconBg: "bg-[#dde9dc]",
+      iconColor: "text-pantry",
     },
     {
       title: "Pending Bookings",
       value: pending,
       icon: ClockIcon,
-      iconBg: "bg-yellow-100",
-      iconColor: "text-yellow-600",
+      iconBg: "bg-[#fbe9b8]",
+      iconColor: "text-[#8a5f00]",
     },
     {
       title: "Canceled Bookings",
       value: canceled,
       icon: CanceledIcon,
-      iconBg: "bg-red-100",
-      iconColor: "text-red-600",
+      iconBg: "bg-[#f6d9dd]",
+      iconColor: "text-jam-deep",
     },
   ];
 
@@ -63,17 +63,17 @@ const BookingSummary = () => {
       {summaryCards.map((card, index) => {
         const Icon = card.icon;
         return (
-          <Card key={index} className="border shadow-none rounded-sm">
+          <Card key={index} className="gap-0 py-0" data-reveal="up" data-reveal-delay={index * 90}>
             <CardContent className="p-6">
               <div className="flex items-center gap-3">
-                <div className={`p-3 ${card.iconBg} rounded-lg`}>
+                <div className={`rounded-md border border-crust p-3 ${card.iconBg}`}>
                   <Icon className={`w-6 h-6 ${card.iconColor}`} />
                 </div>
                 <div>
-                  <p className="text-2xl font-bold text-foreground">
+                  <p className="font-display text-3xl leading-none text-ink">
                     {card.value}
                   </p>
-                  <p className="text-sm text-muted-foreground">{card.title}</p>
+                  <p className="mt-1 text-sm font-medium text-ink-soft">{card.title}</p>
                 </div>
               </div>
             </CardContent>

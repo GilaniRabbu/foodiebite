@@ -20,21 +20,21 @@ const DesktopHeader = () => {
     const handleLogout = useLogout();
 
     return (
-        <ContainerWrapper className="py-5 hidden lg:block">
+        <ContainerWrapper className="hidden py-4 lg:block">
             <div className="flex items-center justify-between">
                 <Logo />
-                <nav className="flex items-center space-x-8">
+                <nav className="flex items-center gap-9">
                     {navLinks.map((item) => (
                         <Link
                             key={item.name}
                             href={item.href}
-                            className="font-medium text-gray-500 hover:text-orange-500"
+                            className="relative py-1 font-semibold text-ink-soft transition-colors after:absolute after:-bottom-0.5 after:left-0 after:h-[3px] after:w-0 after:bg-butter after:transition-all hover:text-ink hover:after:w-full"
                         >
                             {item.name}
                         </Link>
                     ))}
                 </nav>
-                <div className="flex items-center space-x-4">
+                <div className="flex items-center gap-3">
                     {user ? (
                         <>
                             <Link
@@ -43,14 +43,14 @@ const DesktopHeader = () => {
                                         ? "/admin/dashboard"
                                         : "/user/dashboard"
                                 }
-                                className="px-4 py-2 rounded text-black"
+                                className="btn btn-outline btn-sm"
                             >
                                 Dashboard
                             </Link>
                             <button
                                 type="button"
                                 onClick={handleLogout}
-                                className="px-4 py-2 rounded text-white bg-orange-400 hover:bg-orange-500 cursor-pointer"
+                                className="btn btn-primary btn-sm"
                             >
                                 Logout
                             </button>
@@ -59,13 +59,13 @@ const DesktopHeader = () => {
                         <>
                             <Link
                                 href="/signup"
-                                className="px-4 py-2 rounded text-black"
+                                className="btn btn-outline btn-sm"
                             >
                                 Sign Up
                             </Link>
                             <Link
                                 href="/login"
-                                className="px-4 py-2 rounded text-white bg-orange-400 hover:bg-orange-500"
+                                className="btn btn-primary btn-sm"
                             >
                                 Log In
                             </Link>
