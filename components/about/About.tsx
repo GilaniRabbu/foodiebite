@@ -18,6 +18,7 @@ export default function About() {
                 alt="Healthy fresh dish"
                 className="object-cover"
                 fill
+                sizes="(min-width: 768px) 28rem, 100vw"
                 priority
               />
             </div>

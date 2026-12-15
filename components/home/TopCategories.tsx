@@ -114,6 +114,7 @@ export default function TopCategories() {
                   src={item.images?.[0]?.url || "/default-meal.jpg"}
                   alt={item.images?.[0]?.altText || item.name}
                   fill
+                  sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
                   className="object-cover"
                 />
               </div>

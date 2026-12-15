@@ -55,6 +55,7 @@ export default function MealDetails({ id }: MealDetailsProps) {
               src={images[selectedImage]}
               alt={meal.name}
               fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"
             />
           </div>
@@ -75,6 +76,7 @@ export default function MealDetails({ id }: MealDetailsProps) {
                   src={imgUrl}
                   alt={`Thumbnail ${index + 1}`}
                   fill
+                  sizes="80px"
                   className="object-cover"
                 />
               </button>
