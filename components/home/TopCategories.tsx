@@ -53,7 +53,7 @@ export default function TopCategories() {
     return <div className="text-jam-deep">Error loading categories</div>;
 
   return (
-    <div className="pt-12">
+    <div className="pt-16">
       {/* Top Categories Section */}
       <div className="mb-8">
         <div className="mb-7 flex items-end gap-5" data-reveal="up">

@@ -14,9 +14,7 @@ const ServiceFeature = ({ icon, title, description }: ServiceFeatureProps) => (
       <div>{icon}</div>
     </div>
     {/* Title */}
-    <h3 className="text-2xl uppercase tracking-wide text-ink">
-      {title}
-    </h3>
+    <h3 className="text-2xl uppercase tracking-wide text-ink">{title}</h3>
     {/* Description */}
     <p className="mx-auto max-w-xs leading-relaxed text-ink-soft">
       {description}
@@ -53,7 +51,13 @@ export default function HowItWorks() {
         <div className="text-center mb-16 space-y-4" data-reveal="up">
           <h2 className="text-4xl text-ink lg:text-5xl">
             How We Deliver{" "}
-            <span className="marker" data-reveal="marker" data-reveal-delay="700">Exceptional Service</span>
+            <span
+              className="marker"
+              data-reveal="marker"
+              data-reveal-delay="700"
+            >
+              Exceptional Service
+            </span>
           </h2>
           <p className="mx-auto max-w-3xl text-lg leading-relaxed text-ink-soft">
             We are committed to delivering exceptional service through a
@@ -82,7 +86,7 @@ export default function HowItWorks() {
 
         {/* Additional Content */}
         <div className="mt-16 text-center" data-reveal="zoom">
-          <p className="inline-block rounded-md border-[1.5px] border-ink bg-butter px-6 py-3 font-semibold text-ink shadow-[4px_4px_0_var(--ink)]">
+          <p className="inline-block cursor-pointer rounded-md bg-butter px-6 py-3 font-semibold text-ink shadow-[4px_4px_0_var(--ink)]">
             Trusted by 10,000+ customers worldwide
           </p>
         </div>

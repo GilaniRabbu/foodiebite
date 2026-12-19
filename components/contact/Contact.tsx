@@ -33,8 +33,8 @@ export default function ContactUs() {
   };
 
   return (
-    <section className="py-16">
-      <div className="grid grid-cols-1 overflow-hidden rounded-lg border-[1.5px] border-ink lg:grid-cols-2" data-reveal="up">
+    <section className="py-22">
+      <div className="grid grid-cols-1 overflow-hidden rounded-lg lg:grid-cols-2" data-reveal="up">
         {/* Left Side - Dark Background with Image */}
         <div className="relative flex flex-col justify-between bg-ink p-8 sm:p-10">
           {/* Background Pattern */}
@@ -83,7 +83,7 @@ export default function ContactUs() {
             </div>
           </div>
           {/* Contact Info */}
-          <div className="mt-12 ">
+          <div className="mt-12">
             <div className="grid grid-cols-1 sm:grid-cols-2 w-full gap-6 text-sm">
               <div className="flex items-center gap-2 text-flour">
                 <MapPin className="w-4 h-4 text-butter" />

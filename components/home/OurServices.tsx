@@ -30,11 +30,11 @@ export default function OurServices() {
     return (
         <section className="bg-crust-soft py-20 lg:py-24">
             <ContainerWrapper>
-                <div className="mb-14 grid items-end gap-6 lg:grid-cols-2 lg:gap-16">
-                    <h2 className="text-4xl leading-tight text-ink sm:text-5xl" data-reveal="up">
+                <div className="mb-14">
+                    <h2 className="text-4xl leading-tight text-ink mb-2 sm:text-5xl" data-reveal="up">
                         Our Signature Services
                     </h2>
-                    <p className="text-lg leading-relaxed text-ink-soft lg:pb-2" data-reveal="up" data-reveal-delay="120">
+                    <p className="text-lg leading-relaxed text-ink-soft" data-reveal="up" data-reveal-delay="120">
                         Experience culinary excellence and top-tier hospitality crafted just for you.
                     </p>
                 </div>

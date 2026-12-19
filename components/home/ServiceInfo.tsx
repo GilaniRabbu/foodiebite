@@ -20,7 +20,7 @@ const infoData = [
 
 export default function ServiceInfo() {
   return (
-    <div className="mt-6 border-y-[1.5px] border-ink bg-butter py-12">
+    <div className="mt-6 border-y border-ink/40 bg-butter py-12">
       <div className="container mx-auto flex flex-col justify-between gap-8 px-5 sm:px-8 lg:flex-row lg:gap-0 lg:divide-x lg:divide-ink/25">
         {infoData.map((item, index) => (
           <div

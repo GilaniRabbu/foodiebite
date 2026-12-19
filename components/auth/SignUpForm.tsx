@@ -63,8 +63,8 @@ export default function SignUpForm() {
   };
 
   return (
-    <section className="flex items-center justify-center px-4 py-12">
-      <div data-reveal="zoom" className="w-full max-w-xl rounded-lg border-[1.5px] border-ink bg-paper p-8 shadow-[8px_8px_0_var(--butter)] sm:p-10">
+    <section className="flex items-center justify-center px-5 py-12">
+      <div data-reveal="zoom" className="relative mx-auto w-full max-w-xl rounded-lg border-[1.5px] border-ink bg-paper p-8 shadow-[8px_8px_0_var(--butter)] sm:p-10">
         <h2 className="mb-8 text-center text-4xl text-ink">
           Sign Up
         </h2>

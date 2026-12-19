@@ -579,13 +579,11 @@ input[type="number"] {
   }
 
   .cutout {
-    transition: transform 0.15s ease, box-shadow 0.15s ease,
-      border-color 0.15s ease;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
 
   .cutout:hover {
     transform: translate(-2px, -2px);
-    border-color: var(--ink);
     box-shadow: var(--sh-cutout);
   }
 

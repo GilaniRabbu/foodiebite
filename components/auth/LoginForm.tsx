@@ -82,7 +82,7 @@ export default function LoginForm() {
   };
 
   return (
-    <section className="px-4 py-12 md:flex md:min-h-[calc(100vh-4rem)] md:items-center md:justify-center md:py-0">
+    <section className="px-5 py-12 md:flex md:min-h-[calc(100vh-4rem)] md:items-center md:justify-center md:py-0">
       <div data-reveal="zoom" className="relative mx-auto w-full max-w-xl rounded-lg border-[1.5px] border-ink bg-paper p-8 shadow-[8px_8px_0_var(--butter)] sm:p-10">
         <h2 className="mb-8 text-center text-4xl text-ink">
           Login

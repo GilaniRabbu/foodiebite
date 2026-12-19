@@ -21,7 +21,7 @@ export default function StatsSection() {
   ];
 
   return (
-    <div className="mt-20 bg-ink">
+    <div className="bg-ink">
       <div className="gingham-ink h-2" aria-hidden="true" />
       <div className="container mx-auto grid grid-cols-2 gap-y-12 px-5 py-16 sm:px-8 md:grid-cols-4 md:divide-x md:divide-flour/15">
         {stats.map((stat, index) => (

@@ -60,7 +60,7 @@ const Menus = () => {
   }
 
   return (
-    <div className="bg-cream pb-10 pt-20">
+    <div className="bg-cream py-20">
       <div className="text-center">
         {groupedMeals &&
           Object.entries(groupedMeals).map(([type, meals]) => (

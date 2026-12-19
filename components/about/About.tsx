@@ -10,9 +10,9 @@ export default function About() {
           <div className="relative mx-auto w-full max-w-md" data-reveal="left">
             <div
               aria-hidden="true"
-              className="absolute inset-0 translate-x-3 translate-y-3 rounded-t-[999px] rounded-b-md bg-butter"
+              className="absolute inset-0 translate-x-3 translate-y-3 rounded-t-full rounded-b-md bg-butter"
             />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-md border-[1.5px] border-ink bg-paper">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-md bg-paper">
               <Image
                 src="/menu-img-3.jpg"
                 alt="Healthy fresh dish"
@@ -25,7 +25,11 @@ export default function About() {
           </div>
 
           {/* Content Section */}
-          <div className="space-y-6" data-reveal="right" data-reveal-delay="150">
+          <div
+            className="space-y-6"
+            data-reveal="right"
+            data-reveal-delay="150"
+          >
             {/* About Us Label */}
             <p className="eyebrow">About Us</p>
             {/* Main Heading */}
@@ -45,9 +49,7 @@ export default function About() {
             </div>
             {/* View Menu Button */}
             <div className="pt-4">
-              <button className="btn btn-primary btn-lg">
-                View Menu
-              </button>
+              <button className="btn btn-primary btn-lg">View Menu</button>
             </div>
           </div>
         </div>
